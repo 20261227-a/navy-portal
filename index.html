@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navy Portal - 勉強も遊びも繋がるエコシステム</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 800: '#1e3a8a', 900: '#172554' },
+                        darkbg: '#0f172a',
+                        darkpanel: '#1e293b'
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s, color 0.3s; }
+        
+        /* カードのホバーエフェクト */
+        .app-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .app-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .dark .app-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        /* アプリアイコンの光エフェクト */
+        .app-icon-wrap { position: relative; }
+        .app-card:hover .app-icon-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: inherit;
+            filter: blur(8px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        /* 連携図解の矢印アニメーション */
+        .arrow-flow {
+            position: relative;
+            overflow: hidden;
+        }
+        .arrow-flow::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: flowRight 2s infinite;
+        }
+        .dark .arrow-flow::after {
+            background: linear-gradient(90deg, transparent, rgba(99,102,241,0.4), transparent);
+        }
+        @keyframes flowRight {
+            100% { left: 200%; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen dark:bg-darkbg dark:text-gray-200">
+
+    <!-- ヘッダー -->
+    <header class="fixed top-0 w-full bg-white/80 dark:bg-darkpanel/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 z-50 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-navy-900 dark:text-indigo-400">
+                <span class="text-2xl">🌐</span> Navy Portal
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    Single Sign-On Active
+                </span>
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="pt-24 pb-16 px-4 max-w-6xl mx-auto space-y-16">
+        
+        <!-- ヒーローセクション -->
+        <section class="text-center space-y-6 pt-8 pb-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
+                勉強も、遊びも、<br class="md:hidden">すべてが<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-indigo-400 dark:to-cyan-400">繋がる。</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-600 dark:text-gray-400 text-sm md:text-base font-medium leading-relaxed">
+                毎日の学習をサポートするツールから、仲間と繋がる多機能チャット、そして熱いチェス対局まで。<br class="hidden md:block">
+                Navy Portalは、あなたのスクールライフをハックする4つのアプリをまとめた総合ハブです。<br class="hidden md:block">
+                <span class="font-bold text-indigo-600 dark:text-indigo-400">1つの共通アカウント</span>で、全ての世界へシームレスにアクセスしましょう。
+            </p>
+        </section>
+
+        <!-- エコシステム図解セクション -->
+        <section class="bg-white dark:bg-darkpanel rounded-3xl p-6 md:p-10 shadow-xl border border-gray-100 dark:border-gray-800">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-3 flex items-center justify-center gap-2">
+                    <span>🔄</span> Navy エコシステム
+                </h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                    各アプリは単独でも便利ですが、連携することで真の力を発揮します。<br class="hidden md:block">
+                    1つのアカウントで全てのアプリにログインでき、勉強で得た成果（コイン）がチャットアプリのカスタマイズやVIP権に直結。<br class="hidden md:block">
+                    学ぶことと遊ぶことがシームレスに繋がる、独自の経済圏を体験してください。
+                </p>
+            </div>
+
+            <!-- ステップ図解 -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
+                
+                <!-- Step 1 -->
+                <div class="flex-1 bg-blue-50 dark:bg-blue-900/20 p-5 rounded-2xl border border-blue-100 dark:border-blue-800/50 text-center w-full relative z-10 h-full min-h-[220px] flex flex-col justify-center">
+                    <div class="text-4xl mb-3 animate-float">📚</div>
+                    <h3 class="font-bold text-blue-800 dark:text-blue-300 mb-2">1. 集中 ＆ 学習</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                        <span class="font-bold text-gray-800 dark:text-gray-200">FocusNote</span>でフタを閉じて極限の集中を。<br>
+                        または<span class="font-bold text-gray-800 dark:text-gray-200">中3ナビ</span>でクイズ学習。<br>
+                        頑張った時間や成果に応じて<span class="text-amber-500 font-bold">コイン🪙</span>を獲得！
+                    </p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="md:transform md:-rotate-0 rotate-90 text-2xl text-gray-300 dark:text-gray-600 my-2 md:my-0 flex-shrink-0 arrow-flow font-bold">➔</div>
+
+                <!-- Step 2 -->
+                <div class="flex-1 bg-indigo-50 dark:bg-indigo-900/20 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-800/50 text-center w-full relative z-10 h-full min-h-[220px] flex flex-col justify-center">
+                    <div class="text-4xl mb-3 animate-float" style="animation-delay: 0.5s;">💬</div>
+                    <h3 class="font-bold text-indigo-800 dark:text-indigo-300 mb-2">2. 交流 ＆ カスタマイズ</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                        稼いだコインを<span class="font-bold text-gray-800 dark:text-gray-200">Navy Chat</span>のショップで使用。<br>
+                        VIP権や限定スキンを解放！カレンダーで予定を合わせ、チャット上のステータスで「勉強中」をアピール。
+                    </p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="md:transform md:-rotate-0 rotate-90 text-2xl text-gray-300 dark:text-gray-600 my-2 md:my-0 flex-shrink-0 arrow-flow font-bold">➔</div>
+
+                <!-- Step 3 -->
+                <div class="flex-1 bg-purple-50 dark:bg-purple-900/20 p-5 rounded-2xl border border-purple-100 dark:border-purple-800/50 text-center w-full relative z-10 h-full min-h-[220px] flex flex-col justify-center">
+                    <div class="text-4xl mb-3 animate-float" style="animation-delay: 1s;">♟️</div>
+                    <h3 class="font-bold text-purple-800 dark:text-purple-300 mb-2">3. 対戦 ＆ 攻略</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                        チャットの合間にチェスで白熱の対戦。<br>
+                        負けられない時は<span class="font-bold text-gray-800 dark:text-gray-200">Stealth Scholar</span>を起動し、裏でこっそりAIの最強アシストを受けて勝利を掴む。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- アプリランチャー -->
+        <section>
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span>📱</span> Apps
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- 中3ナビ -->
+                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-3xl shadow-lg flex-shrink-0">🎓</div>
+                        <div>
+                            <h3 class="text-xl font-extrabold dark:text-white">中3ナビ</h3>
+                            <p class="text-xs font-bold text-blue-600 dark:text-cyan-400 mt-1">クイズとAIで、楽しく確かな学力を。</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
+                        4択クイズやAIのアシストを活用して効率的に学習できるテスト対策アプリ。友達との白熱したクイズ対戦機能もあり、遊び感覚でモチベーションを高めながら確かな学力を身につけることができます。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+                        <a href="/test-prep-app/" class="block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
+                            アプリを開く ➔
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navy Chat -->
+                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full -z-10"></div>
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl shadow-lg flex-shrink-0">💬</div>
+                        <div>
+                            <h3 class="text-xl font-extrabold dark:text-white flex items-center gap-2">Navy Chat <span class="bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-400 text-[10px] px-2 py-0.5 rounded-full font-bold">Core</span></h3>
+                            <p class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mt-1">仲間と繋がり、毎日をもっと楽しく。</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
+                        リアルタイムなコミュニケーションをメインとした多機能チャットアプリ。日常のやり取りはもちろん、スケジュールを共有できる<span class="font-bold text-gray-700 dark:text-gray-300">カレンダー機能</span>も搭載。稼いだコインで特別なスキンや機能が使える<span class="font-bold text-amber-600 dark:text-amber-400">VIP会員</span>になったり、チャットの合間にチェスで対戦することも可能です。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+                        <a href="/chat-app/" class="block w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-center font-bold rounded-xl shadow-md transition text-sm">
+                            アプリを開く ➔
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FocusNote -->
+                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-3xl shadow-lg flex-shrink-0">📓</div>
+                        <div>
+                            <h3 class="text-xl font-extrabold dark:text-white">FocusNote</h3>
+                            <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">フタを閉じて、極限の集中を。</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
+                        Chromebookのフタを閉じて「紙とペンの勉強」に向き合うための専用トラッカー。集中した時間は1分＝1コインに変換され、Navy Chatのアイテム購入に使用できます。別タブを検知するサボり防止機能付き。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+                        <a href="/focus-note/" class="block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
+                            アプリを開く ➔
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stealth Scholar -->
+                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-3xl shadow-lg border border-gray-600 flex-shrink-0">🕵️</div>
+                        <div>
+                            <h3 class="text-xl font-extrabold dark:text-white">Stealth Scholar</h3>
+                            <p class="text-xs font-bold text-gray-500 dark:text-gray-400 mt-1">こっそり賢く、盤面を支配する。</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
+                        友達とのチェス対局を裏で密かにアシストする強力な解析ツール。Stockfishエンジンを搭載し、リアルタイムな形勢判断や候補手表示に加え、バレない「次善手」の意図的な提案であなたを勝利へ導きます。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+                        <a href="/stealth-scholar/" class="block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
+                            アプリを開く ➔
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-gray-200 dark:border-gray-800 py-8 text-center text-xs text-gray-500 font-medium">
+        <p>© 2026 Navy App Suite. Powered by Firebase & GitHub Pages.</p>
+    </footer>
+
+    <script>
+        // ダークモード切替ロジック
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        // 初期設定
+        if (localStorage.getItem('portal_theme') === 'dark' || (!localStorage.getItem('portal_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleBtn.textContent = '☀️';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('portal_theme', isDark ? 'dark' : 'light');
+            themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+</html>
