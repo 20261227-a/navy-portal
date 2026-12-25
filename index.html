@@ -87,19 +87,47 @@
             <div class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-navy-900 dark:text-indigo-400">
                 <span class="text-2xl">🌐</span> Navy Portal
             </div>
-            <div class="flex items-center gap-4">
-                <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800">
+            <div class="flex items-center gap-2 md:gap-3">
+                <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800 whitespace-nowrap">
                     <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                     Single Sign-On Active
                 </span>
-                <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition">🌙</button>
+
+                <!-- 未ログイン時 -->
+                <div id="auth-guest-actions" class="flex items-center gap-1.5 md:gap-2">
+                    <button id="btn-open-login" type="button" class="px-3 py-1.5 text-xs md:text-sm font-bold rounded-xl border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition whitespace-nowrap">
+                        ログイン
+                    </button>
+                    <button id="btn-open-signup" type="button" class="px-3 py-1.5 text-xs md:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition whitespace-nowrap">
+                        新規登録
+                    </button>
+                </div>
+
+                <!-- ログイン済み時 -->
+                <div id="auth-user-actions" class="hidden flex items-center gap-1.5 md:gap-2">
+                    <span id="header-user-email" class="hidden sm:inline-block max-w-[160px] md:max-w-[200px] truncate text-xs font-bold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-2.5 py-1.5 rounded-xl"></span>
+                    <button id="header-admin-btn" type="button" class="hidden relative items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition whitespace-nowrap">
+                        <span>🛠️ 管理者</span>
+                        <span id="admin-pending-badge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-red-600 text-white font-extrabold">0</span>
+                    </button>
+                    <button id="btn-logout" type="button" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition whitespace-nowrap">
+                        ログアウト
+                    </button>
+                </div>
+
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition flex-shrink-0">🌙</button>
             </div>
         </div>
     </header>
 
     <!-- メインコンテンツ -->
     <main class="pt-24 pb-16 px-4 max-w-6xl mx-auto space-y-16">
-        
+        <!-- ステータス通知バナー（申請完了・承認待ち・却下・承認済み表示） -->
+        <div id="portal-status-banner" class="hidden rounded-2xl p-4 border shadow-sm flex items-center justify-between gap-3 text-sm font-bold transition-all">
+            <span id="portal-status-text" class="leading-relaxed"></span>
+            <button id="portal-status-close" type="button" class="hidden text-lg leading-none opacity-60 hover:opacity-100 px-1" aria-label="閉じる">✕</button>
+        </div>
+
         <!-- ヒーローセクション -->
         <section class="text-center space-y-6 pt-8 pb-4">
             <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
@@ -187,7 +215,7 @@
                         4択クイズやAIのアシストを活用して効率的に学習できるテスト対策アプリ。友達との白熱したクイズ対戦機能もあり、遊び感覚でモチベーションを高めながら確かな学力を身につけることができます。
                     </p>
                     <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/test-prep-app/" class="block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
+                        <a href="/test-prep-app/" class="app-launch-link block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
                             アプリを開く ➔
                         </a>
                     </div>
@@ -207,7 +235,7 @@
                         リアルタイムなコミュニケーションをメインとした多機能チャットアプリ。日常のやり取りはもちろん、スケジュールを共有できる<span class="font-bold text-gray-700 dark:text-gray-300">カレンダー機能</span>も搭載。稼いだコインで特別なスキンや機能が使える<span class="font-bold text-amber-600 dark:text-amber-400">VIP会員</span>になったり、チャットの合間にチェスで対戦することも可能です。
                     </p>
                     <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/chat-app/" class="block w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-center font-bold rounded-xl shadow-md transition text-sm">
+                        <a href="/chat-app/" class="app-launch-link block w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-center font-bold rounded-xl shadow-md transition text-sm">
                             アプリを開く ➔
                         </a>
                     </div>
@@ -226,7 +254,7 @@
                         Chromebookのフタを閉じて「紙とペンの勉強」に向き合うための専用トラッカー。集中した時間は1分＝1コインに変換され、Navy Chatのアイテム購入に使用できます。別タブを検知するサボり防止機能付き。
                     </p>
                     <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/focus-note/" class="block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
+                        <a href="/focus-note/" class="app-launch-link block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
                             アプリを開く ➔
                         </a>
                     </div>
@@ -245,7 +273,7 @@
                         友達とのチェス対局を裏で密かにアシストする強力な解析ツール。Stockfishエンジンを搭載し、リアルタイムな形勢判断や候補手表示に加え、バレない「次善手」の意図的な提案であなたを勝利へ導きます。
                     </p>
                     <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/stealth-scholar/" class="block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
+                        <a href="/stealth-scholar/" class="app-launch-link block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
                             アプリを開く ➔
                         </a>
                     </div>
@@ -260,6 +288,164 @@
         <p>© 2026 Navy App Suite. Powered by Firebase & GitHub Pages.</p>
     </footer>
 
+    <!-- 1. ログインモーダル -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkpanel w-full max-w-md rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
+                <h3 class="text-lg font-extrabold text-gray-900 dark:text-white">🔐 Navy Portal ログイン</h3>
+                <button type="button" data-close-modal="login-modal" class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+            <div id="login-error" class="hidden text-xs font-bold p-3 rounded-xl border"></div>
+            <div class="space-y-3">
+                <div>
+                    <label for="login-email" class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">メールアドレス</label>
+                    <input type="email" id="login-email" placeholder="example@mail.com" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">パスワード</label>
+                    <input type="password" id="login-password" placeholder="6文字以上" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+            <div class="space-y-2 pt-2">
+                <button id="login-submit-btn" type="button" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition text-sm">
+                    ログイン
+                </button>
+                <button id="check-status-btn" type="button" class="w-full py-2.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 font-bold rounded-xl transition text-xs">
+                    🔍 承認状況を確認する
+                </button>
+                <p class="text-[11px] text-center text-gray-500 dark:text-gray-400">
+                    ※申請中の方はメールアドレスとパスワードを入力して「承認状況を確認する」を押すと最新の状態が分かります。
+                </p>
+            </div>
+            <div class="pt-3 border-t border-gray-100 dark:border-gray-700 text-center">
+                <button id="switch-to-signup-btn" type="button" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    アカウントをお持ちでない方はこちら（新規登録）
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 合言葉チェックモーダル -->
+    <div id="passphrase-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkpanel w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
+                <h3 class="text-lg font-extrabold text-gray-900 dark:text-white">🔑 合言葉の確認</h3>
+                <button type="button" data-close-modal="passphrase-modal" class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+            <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                新規登録に進むには、共有された合言葉を入力してください。
+            </p>
+            <div id="passphrase-error" class="hidden text-xs font-bold p-3 rounded-xl bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800"></div>
+            <input type="text" id="passphrase-input" autocomplete="off" placeholder="合言葉を入力してください" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button id="passphrase-submit-btn" type="button" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition text-sm">
+                確認して次へ
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. 新規登録フォームモーダル -->
+    <div id="signup-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkpanel w-full max-w-md rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
+                <h3 class="text-lg font-extrabold text-gray-900 dark:text-white">📝 新規登録の申請</h3>
+                <button type="button" data-close-modal="signup-modal" class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+            <div class="text-[11px] font-bold px-3 py-2 rounded-xl bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800">
+                ✅ 合言葉の確認が完了しました。登録後、管理者の承認をもって全アプリが使えるようになります。
+            </div>
+            <div id="signup-error" class="hidden text-xs font-bold p-3 rounded-xl bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800"></div>
+            <div class="space-y-3">
+                <div>
+                    <label for="signup-email" class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">メールアドレス</label>
+                    <input type="email" id="signup-email" placeholder="example@mail.com" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">パスワード（6文字以上）</label>
+                    <input type="password" id="signup-password" placeholder="6文字以上で入力" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="signup-password-confirm" class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">パスワード（確認用）</label>
+                    <input type="password" id="signup-password-confirm" placeholder="もう一度入力" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+            <button id="signup-submit-btn" type="button" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition text-sm">
+                新規登録を申請する
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. 管理者ダッシュボードモーダル（Phase 1） -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkpanel w-full max-w-3xl max-h-[88vh] rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col overflow-hidden">
+            <!-- ヘッダー -->
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gray-50 dark:bg-gray-800/60">
+                <h3 class="text-lg font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+                    <span>🛠️</span> 管理者ダッシュボード
+                </h3>
+                <button type="button" data-close-modal="admin-modal" class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+
+            <!-- メインタブ -->
+            <div class="flex overflow-x-auto gap-1 px-4 pt-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-darkpanel text-xs font-bold">
+                <button id="admin-tab-btn-approvals" type="button" class="admin-main-tab px-3.5 py-2.5 rounded-t-xl border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 whitespace-nowrap flex items-center gap-1.5">
+                    ① 新規登録承認
+                    <span id="admin-tab-pending-badge" class="hidden px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-red-600 text-white font-extrabold">0</span>
+                </button>
+                <button id="admin-tab-btn-maintenance" type="button" class="admin-main-tab px-3.5 py-2.5 rounded-t-xl border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 whitespace-nowrap">
+                    ② メンテナンス設定
+                </button>
+                <button id="admin-tab-btn-users" type="button" class="admin-main-tab px-3.5 py-2.5 rounded-t-xl border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 whitespace-nowrap">
+                    ③ ユーザー編集
+                </button>
+                <button id="admin-tab-btn-pages" type="button" class="admin-main-tab px-3.5 py-2.5 rounded-t-xl border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 whitespace-nowrap">
+                    ④ ページ編集
+                </button>
+            </div>
+
+            <!-- タブ中身 -->
+            <div class="p-5 overflow-y-auto flex-1">
+                <!-- ① 新規登録承認 -->
+                <div id="admin-tab-approvals" class="space-y-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="admin-subtab-pending" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white transition">
+                            承認待ち (<span id="admin-count-pending">0</span>)
+                        </button>
+                        <button id="admin-subtab-approved" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 transition">
+                            承認済み (<span id="admin-count-approved">0</span>)
+                        </button>
+                        <button id="admin-subtab-rejected" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 transition">
+                            却下済み (<span id="admin-count-rejected">0</span>)
+                        </button>
+                    </div>
+                    <div id="admin-approval-list" class="space-y-2.5 min-h-[160px]">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-8">読み込み中...</p>
+                    </div>
+                </div>
+
+                <!-- ② メンテナンス設定（Phase 2準備中） -->
+                <div id="admin-tab-maintenance" class="hidden py-12 text-center space-y-2">
+                    <p class="text-3xl">🚧</p>
+                    <p class="font-bold text-gray-800 dark:text-gray-200">メンテナンス設定</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Phase 2 で実装予定です。</p>
+                </div>
+
+                <!-- ③ ユーザー編集（Phase 2準備中） -->
+                <div id="admin-tab-users" class="hidden py-12 text-center space-y-2">
+                    <p class="text-3xl">👥</p>
+                    <p class="font-bold text-gray-800 dark:text-gray-200">ユーザー編集</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Phase 2 で実装予定です。</p>
+                </div>
+
+                <!-- ④ ページ編集（Phase 3準備中） -->
+                <div id="admin-tab-pages" class="hidden py-12 text-center space-y-2">
+                    <p class="text-3xl">📝</p>
+                    <p class="font-bold text-gray-800 dark:text-gray-200">ページ編集</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Phase 3 で実装予定です。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <script>
         // ダークモード切替ロジック
         const themeToggleBtn = document.getElementById('theme-toggle');
@@ -276,6 +462,647 @@
             localStorage.setItem('portal_theme', isDark ? 'dark' : 'light');
             themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
         });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            collection,
+            query,
+            where,
+            onSnapshot,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDf2_te0atlBQNSPu8fS4zt3KMeHAzgW74",
+            authDomain: "test-prep-app-7d1fe.firebaseapp.com",
+            projectId: "test-prep-app-7d1fe",
+            storageBucket: "test-prep-app-7d1fe.firebasestorage.app",
+            messagingSenderId: "762482946733",
+            appId: "1:762482946733:web:da97907b542ea70b4c4c24"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const ADMIN_EMAIL = "mazza.deluxe77@gmail.com";
+        const SIGNUP_PASSPHRASE = "オスカー[E]";
+
+        // 状態管理フラグ
+        let isProcessingSignup = false;   // 新規登録処理中のonAuthStateChanged競合を防止
+        let nextLoginIsStatusCheck = false;
+        let portalAuthState = "guest";    // "guest" | "pending" | "rejected" | "approved"
+        let lastDeniedStatus = null;      // ログアウト直後のロック表示用 ("pending" | "rejected" | null)
+
+        // 管理者ダッシュボード用のリアルタイムデータ
+        let unsubPending = null;
+        let unsubApproved = null;
+        let unsubRejected = null;
+        let activeApprovalSubTab = "pending";
+        let pendingUsers = [];
+        let approvedUsers = [];
+        let rejectedUsers = [];
+
+        // アプリランチャーの元のラベルを記憶
+        const appLinks = document.querySelectorAll('.app-launch-link');
+        appLinks.forEach(link => {
+            link.dataset.defaultText = link.textContent.trim();
+        });
+
+        // --- ユーティリティ ---
+        function formatTimestamp(ts) {
+            if (!ts || typeof ts.toDate !== 'function') return '日時記録中...';
+            const d = ts.toDate();
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function getAuthErrorMessage(err) {
+            switch (err?.code) {
+                case 'auth/invalid-email': return 'メールアドレスの形式が正しくありません。';
+                case 'auth/email-already-in-use': return 'このメールアドレスは既に登録されています。ログイン画面から承認状況を確認してください。';
+                case 'auth/weak-password': return 'パスワードは6文字以上で設定してください。';
+                case 'auth/invalid-credential':
+                case 'auth/wrong-password':
+                case 'auth/user-not-found': return 'メールアドレスまたはパスワードが違います。';
+                case 'auth/too-many-requests': return '試行回数が多すぎます。少し時間をおいてからお試しください。';
+                default: return `エラーが発生しました: ${err?.message || '不明なエラー'}`;
+            }
+        }
+
+        function resolveApprovalStatus(docSnap, email) {
+            if (email === ADMIN_EMAIL) return "approved";
+            if (!docSnap.exists()) return "approved"; // ドキュメント未作成の既存ユーザー
+            const status = docSnap.data().status;
+            if (!status) return "approved";           // status未設定の既存ユーザー
+            return status;
+        }
+
+        // --- モーダル開閉 ---
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+            if (id === 'admin-modal') {
+                stopAdminHistoryListeners();
+            }
+        }
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+            btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        ['login-modal', 'passphrase-modal', 'signup-modal', 'admin-modal'].forEach(id => {
+            const modal = document.getElementById(id);
+            modal?.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(id);
+            });
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['login-modal', 'passphrase-modal', 'signup-modal', 'admin-modal'].forEach(closeModal);
+            }
+        });
+
+        function showInlineError(elId, msg, isWarning = false) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.className = isWarning
+                ? 'text-xs font-bold p-3 rounded-xl border bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800'
+                : 'text-xs font-bold p-3 rounded-xl border bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800';
+            el.textContent = msg;
+        }
+        function hideInlineError(elId) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.textContent = '';
+        }
+
+        // --- ポータル上部のステータスバナー ---
+        function showStatusBanner(type, message, dismissible = false) {
+            const banner = document.getElementById('portal-status-banner');
+            const text = document.getElementById('portal-status-text');
+            const closeBtn = document.getElementById('portal-status-close');
+            if (!banner || !text || !closeBtn) return;
+
+            const styleMap = {
+                welcome: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-emerald-400 shadow-lg',
+                approved: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800',
+                pending: 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-700',
+                rejected: 'bg-red-50 text-red-800 border-red-300 dark:bg-red-900/30 dark:text-red-200 dark:border-red-700',
+                info: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-700'
+            };
+
+            banner.className = `rounded-2xl p-4 border shadow-sm flex items-center justify-between gap-3 text-sm font-bold transition-all ${styleMap[type] || styleMap.info}`;
+            text.textContent = message;
+            closeBtn.classList.toggle('hidden', !dismissible);
+        }
+        function hideStatusBanner() {
+            document.getElementById('portal-status-banner')?.classList.add('hidden');
+        }
+        document.getElementById('portal-status-close')?.addEventListener('click', hideStatusBanner);
+
+        // --- アプリランチャーのロック制御 ---
+        function updateAppCardsUI() {
+            appLinks.forEach(link => {
+                if (portalAuthState === 'approved') {
+                    link.classList.remove('opacity-60', 'cursor-not-allowed');
+                    link.textContent = link.dataset.defaultText;
+                } else if (lastDeniedStatus === 'pending') {
+                    link.classList.add('opacity-60', 'cursor-not-allowed');
+                    link.textContent = '🔒 承認待ちのため利用できません';
+                } else if (lastDeniedStatus === 'rejected') {
+                    link.classList.add('opacity-60', 'cursor-not-allowed');
+                    link.textContent = '🔒 利用できません';
+                } else {
+                    link.classList.remove('opacity-60', 'cursor-not-allowed');
+                    link.textContent = '🔒 ログインして開く ➔';
+                }
+            });
+        }
+
+        appLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (portalAuthState === 'approved') return; // 承認済みならそのまま遷移
+                e.preventDefault();
+                if (lastDeniedStatus === 'pending') {
+                    showStatusBanner('pending', '⏳ 現在、管理者の承認待ちです。承認後に再度ログインしてください。');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (lastDeniedStatus === 'rejected') {
+                    showStatusBanner('rejected', '❌ この登録申請は承認されませんでした。');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    hideInlineError('login-error');
+                    showInlineError('login-error', 'アプリを開くにはログインしてください。', true);
+                    openModal('login-modal');
+                }
+            });
+        });
+
+        // --- ヘッダーボタンイベント ---
+        document.getElementById('btn-open-login')?.addEventListener('click', () => {
+            hideInlineError('login-error');
+            openModal('login-modal');
+        });
+        document.getElementById('btn-open-signup')?.addEventListener('click', () => {
+            hideInlineError('passphrase-error');
+            document.getElementById('passphrase-input').value = '';
+            openModal('passphrase-modal');
+            setTimeout(() => document.getElementById('passphrase-input')?.focus(), 50);
+        });
+        document.getElementById('switch-to-signup-btn')?.addEventListener('click', () => {
+            closeModal('login-modal');
+            hideInlineError('passphrase-error');
+            document.getElementById('passphrase-input').value = '';
+            openModal('passphrase-modal');
+            setTimeout(() => document.getElementById('passphrase-input')?.focus(), 50);
+        });
+        document.getElementById('btn-logout')?.addEventListener('click', async () => {
+            lastDeniedStatus = null;
+            hideStatusBanner();
+            await signOut(auth);
+        });
+
+        // --- 新規登録フロー（Step 1: 合言葉確認） ---
+        function handlePassphraseCheck() {
+            const inputVal = document.getElementById('passphrase-input').value;
+            if (inputVal !== SIGNUP_PASSPHRASE) {
+                showInlineError('passphrase-error', '合言葉が違います。正しい合言葉を入力してください。');
+                return;
+            }
+            hideInlineError('passphrase-error');
+            document.getElementById('passphrase-input').value = '';
+            closeModal('passphrase-modal');
+
+            hideInlineError('signup-error');
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            document.getElementById('signup-password-confirm').value = '';
+            openModal('signup-modal');
+            setTimeout(() => document.getElementById('signup-email')?.focus(), 50);
+        }
+        document.getElementById('passphrase-submit-btn')?.addEventListener('click', handlePassphraseCheck);
+        document.getElementById('passphrase-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.isComposing) handlePassphraseCheck();
+        });
+
+        // --- 新規登録フロー（Step 2: Firebase登録 → pending保存 → 即ログアウト） ---
+        async function handleSignupSubmit() {
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirmPw = document.getElementById('signup-password-confirm').value;
+
+            if (!email || !password) {
+                return showInlineError('signup-error', 'メールアドレスとパスワードを入力してください。');
+            }
+            if (password.length < 6) {
+                return showInlineError('signup-error', 'パスワードは6文字以上で入力してください。');
+            }
+            if (password !== confirmPw) {
+                return showInlineError('signup-error', '確認用パスワードが一致しません。');
+            }
+
+            const btn = document.getElementById('signup-submit-btn');
+            btn.disabled = true;
+            btn.textContent = '申請処理中...';
+            hideInlineError('signup-error');
+            isProcessingSignup = true;
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                const userEmail = cred.user.email;
+
+                await setDoc(doc(db, 'chatApp_users', userEmail), {
+                    email: userEmail,
+                    status: 'pending',
+                    createdAt: serverTimestamp(),
+                    approvedAt: null,
+                    approvedBy: null
+                });
+
+                localStorage.setItem(`navy_portal_was_pending_${userEmail}`, 'true');
+                localStorage.removeItem(`navy_portal_welcome_shown_${userEmail}`);
+                lastDeniedStatus = 'pending';
+
+                await signOut(auth);
+                closeModal('signup-modal');
+                showStatusBanner('pending', '✅ 申請を受け付けました。管理者の承認をお待ちください。承認後に「ログイン」または「承認状況を確認する」からお試しください。');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                if (auth.currentUser) {
+                    await signOut(auth).catch(() => {});
+                }
+                showInlineError('signup-error', getAuthErrorMessage(err));
+            } finally {
+                isProcessingSignup = false;
+                btn.disabled = false;
+                btn.textContent = '新規登録を申請する';
+            }
+        }
+        document.getElementById('signup-submit-btn')?.addEventListener('click', handleSignupSubmit);
+
+        // --- ログイン＆承認状況チェック ---
+        async function handlePortalLogin(isStatusCheck = false) {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                return showInlineError('login-error', 'メールアドレスとパスワードを入力してください。');
+            }
+
+            const loginBtn = document.getElementById('login-submit-btn');
+            const statusBtn = document.getElementById('check-status-btn');
+            loginBtn.disabled = true;
+            statusBtn.disabled = true;
+            if (isStatusCheck) statusBtn.textContent = '確認中...';
+            else loginBtn.textContent = 'ログイン中...';
+            hideInlineError('login-error');
+            nextLoginIsStatusCheck = isStatusCheck;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (err) {
+                nextLoginIsStatusCheck = false;
+                showInlineError('login-error', getAuthErrorMessage(err));
+            } finally {
+                loginBtn.disabled = false;
+                statusBtn.disabled = false;
+                loginBtn.textContent = 'ログイン';
+                statusBtn.textContent = '🔍 承認状況を確認する';
+            }
+        }
+        document.getElementById('login-submit-btn')?.addEventListener('click', () => handlePortalLogin(false));
+        document.getElementById('check-status-btn')?.addEventListener('click', () => handlePortalLogin(true));
+        ['login-email', 'login-password'].forEach(id => {
+            document.getElementById(id)?.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.isComposing) handlePortalLogin(false);
+            });
+        });
+
+        // --- 認証状態の監視 ---
+        onAuthStateChanged(auth, async (user) => {
+            if (isProcessingSignup) return; // 新規登録中は何もしない
+
+            const guestActions = document.getElementById('auth-guest-actions');
+            const userActions = document.getElementById('auth-user-actions');
+            const adminBtn = document.getElementById('header-admin-btn');
+
+            if (!user) {
+                stopAllAdminListeners();
+                portalAuthState = 'guest';
+                guestActions?.classList.remove('hidden');
+                userActions?.classList.add('hidden');
+                adminBtn?.classList.add('hidden');
+                adminBtn?.classList.remove('inline-flex');
+                updateAppCardsUI();
+                return;
+            }
+
+            const isStatusCheck = nextLoginIsStatusCheck;
+            nextLoginIsStatusCheck = false;
+
+            try {
+                const userSnap = await getDoc(doc(db, 'chatApp_users', user.email));
+                const approvalStatus = resolveApprovalStatus(userSnap, user.email);
+
+                if (approvalStatus === 'pending') {
+                    lastDeniedStatus = 'pending';
+                    portalAuthState = 'pending';
+                    localStorage.setItem(`navy_portal_was_pending_${user.email}`, 'true');
+                    localStorage.removeItem(`navy_portal_welcome_shown_${user.email}`);
+                    closeModal('login-modal');
+                    showStatusBanner(
+                        'pending',
+                        isStatusCheck
+                            ? '⏳ 現在も管理者の承認待ちです。承認後に再度ログインしてください。'
+                            : '⏳ 現在、管理者の承認待ちです。承認後に再度ログインしてください。'
+                    );
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    await signOut(auth);
+                    return;
+                }
+
+                if (approvalStatus === 'rejected') {
+                    lastDeniedStatus = 'rejected';
+                    portalAuthState = 'rejected';
+                    closeModal('login-modal');
+                    showStatusBanner('rejected', '❌ この登録申請は承認されませんでした。');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    await signOut(auth);
+                    return;
+                }
+
+                // --- 承認済み（または既存ユーザー） ---
+                lastDeniedStatus = null;
+                portalAuthState = 'approved';
+                guestActions?.classList.add('hidden');
+                userActions?.classList.remove('hidden');
+                document.getElementById('header-user-email').textContent = user.email;
+
+                if (user.email === ADMIN_EMAIL) {
+                    adminBtn?.classList.remove('hidden');
+                    adminBtn?.classList.add('inline-flex');
+                    startAdminPendingListener();
+                } else {
+                    adminBtn?.classList.add('hidden');
+                    adminBtn?.classList.remove('inline-flex');
+                    stopAllAdminListeners();
+                }
+
+                closeModal('login-modal');
+                updateAppCardsUI();
+
+                // 初回承認直後のウェルカム通知判定
+                const welcomeKey = `navy_portal_welcome_shown_${user.email}`;
+                const wasPendingKey = `navy_portal_was_pending_${user.email}`;
+                const isApprovedWithRecord = userSnap.exists() && userSnap.data().status === 'approved' && Boolean(userSnap.data().approvedAt);
+                const wasPending = localStorage.getItem(wasPendingKey) === 'true';
+
+                if ((isApprovedWithRecord || wasPending) && localStorage.getItem(welcomeKey) !== 'true') {
+                    localStorage.setItem(welcomeKey, 'true');
+                    localStorage.removeItem(wasPendingKey);
+                    showStatusBanner('welcome', '🎉 承認されました！すべてのアプリを利用できます。', true);
+                } else {
+                    showStatusBanner('approved', '🎉 承認済みです！すべてのアプリを利用できます。', true);
+                }
+            } catch (err) {
+                showStatusBanner('rejected', `認証情報の確認に失敗しました: ${err.message}`);
+                await signOut(auth).catch(() => {});
+            }
+        });
+
+        // --- 管理者ダッシュボード（Phase 1: 新規登録承認） ---
+        document.getElementById('header-admin-btn')?.addEventListener('click', () => {
+            if (auth.currentUser?.email !== ADMIN_EMAIL) return;
+            openModal('admin-modal');
+            switchAdminMainTab('approvals');
+            startAdminHistoryListeners();
+            renderAdminApprovalList();
+        });
+
+        function switchAdminMainTab(tabName) {
+            ['approvals', 'maintenance', 'users', 'pages'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`)?.classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`admin-tab-btn-${t}`);
+                if (btn) {
+                    if (t === tabName) {
+                        btn.classList.add('border-indigo-600', 'text-indigo-600', 'dark:text-indigo-400');
+                        btn.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+                    } else {
+                        btn.classList.remove('border-indigo-600', 'text-indigo-600', 'dark:text-indigo-400');
+                        btn.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+                    }
+                }
+            });
+        }
+        ['approvals', 'maintenance', 'users', 'pages'].forEach(t => {
+            document.getElementById(`admin-tab-btn-${t}`)?.addEventListener('click', () => switchAdminMainTab(t));
+        });
+
+        function switchApprovalSubTab(subTab) {
+            activeApprovalSubTab = subTab;
+            const styles = {
+                pending: 'bg-amber-500 text-white',
+                approved: 'bg-emerald-600 text-white',
+                rejected: 'bg-red-600 text-white'
+            };
+            const inactiveStyle = 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
+
+            ['pending', 'approved', 'rejected'].forEach(k => {
+                const btn = document.getElementById(`admin-subtab-${k}`);
+                if (!btn) return;
+                btn.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition ${k === subTab ? styles[k] : inactiveStyle}`;
+            });
+            renderAdminApprovalList();
+        }
+        ['pending', 'approved', 'rejected'].forEach(k => {
+            document.getElementById(`admin-subtab-${k}`)?.addEventListener('click', () => switchApprovalSubTab(k));
+        });
+
+        function updatePendingBadges() {
+            const count = pendingUsers.length;
+            const headerBadge = document.getElementById('admin-pending-badge');
+            const tabBadge = document.getElementById('admin-tab-pending-badge');
+            const countPending = document.getElementById('admin-count-pending');
+            if (countPending) countPending.textContent = count;
+
+            [headerBadge, tabBadge].forEach(badge => {
+                if (!badge) return;
+                badge.textContent = count > 99 ? '99+' : String(count);
+                badge.classList.toggle('hidden', count === 0);
+            });
+        }
+
+        function sortUsersByTimeDesc(list, field) {
+            return [...list].sort((a, b) => {
+                const tA = a[field]?.toMillis?.() || a.createdAt?.toMillis?.() || 0;
+                const tB = b[field]?.toMillis?.() || b.createdAt?.toMillis?.() || 0;
+                return tB - tA;
+            });
+        }
+
+        // 承認待ちは常にリアルタイム監視（複合インデックス不要のクエリ）
+        function startAdminPendingListener() {
+            if (unsubPending) return;
+            const q = query(collection(db, 'chatApp_users'), where('status', '==', 'pending'));
+            unsubPending = onSnapshot(q, (snap) => {
+                pendingUsers = sortUsersByTimeDesc(snap.docs.map(d => d.data()), 'createdAt');
+                updatePendingBadges();
+                if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                    renderAdminApprovalList();
+                }
+            }, (err) => {
+                console.error('承認待ち取得エラー:', err);
+            });
+        }
+
+        // 承認済み・却下済みはモーダルを開いたときだけ取得
+        function startAdminHistoryListeners() {
+            if (!unsubApproved) {
+                const qApp = query(collection(db, 'chatApp_users'), where('status', '==', 'approved'));
+                unsubApproved = onSnapshot(qApp, (snap) => {
+                    approvedUsers = sortUsersByTimeDesc(snap.docs.map(d => d.data()), 'approvedAt').slice(0, 50);
+                    document.getElementById('admin-count-approved').textContent = approvedUsers.length;
+                    renderAdminApprovalList();
+                }, (err) => console.error('承認済み取得エラー:', err));
+            }
+            if (!unsubRejected) {
+                const qRej = query(collection(db, 'chatApp_users'), where('status', '==', 'rejected'));
+                unsubRejected = onSnapshot(qRej, (snap) => {
+                    rejectedUsers = sortUsersByTimeDesc(snap.docs.map(d => d.data()), 'rejectedAt').slice(0, 50);
+                    document.getElementById('admin-count-rejected').textContent = rejectedUsers.length;
+                    renderAdminApprovalList();
+                }, (err) => console.error('却下済み取得エラー:', err));
+            }
+        }
+
+        function stopAdminHistoryListeners() {
+            if (unsubApproved) { unsubApproved(); unsubApproved = null; }
+            if (unsubRejected) { unsubRejected(); unsubRejected = null; }
+        }
+        function stopAllAdminListeners() {
+            if (unsubPending) { unsubPending(); unsubPending = null; }
+            stopAdminHistoryListeners();
+            pendingUsers = [];
+            approvedUsers = [];
+            rejectedUsers = [];
+            updatePendingBadges();
+        }
+
+        async function updateUserApprovalStatus(targetEmail, nextStatus, btnEl) {
+            const label = nextStatus === 'approved' ? '承認' : '却下';
+            if (!confirm(`${targetEmail} を「${label}」しますか？`)) return;
+
+            btnEl.disabled = true;
+            try {
+                const payload = nextStatus === 'approved'
+                    ? { status: 'approved', approvedAt: serverTimestamp(), approvedBy: ADMIN_EMAIL }
+                    : { status: 'rejected', approvedAt: null, rejectedAt: serverTimestamp(), approvedBy: ADMIN_EMAIL };
+
+                await updateDoc(doc(db, 'chatApp_users', targetEmail), payload);
+            } catch (err) {
+                alert(`${label}処理に失敗しました: ${err.message}`);
+                btnEl.disabled = false;
+            }
+        }
+
+        function renderAdminApprovalList() {
+            const container = document.getElementById('admin-approval-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const targetList = activeApprovalSubTab === 'pending'
+                ? pendingUsers
+                : (activeApprovalSubTab === 'approved' ? approvedUsers : rejectedUsers);
+
+            if (targetList.length === 0) {
+                const empty = document.createElement('p');
+                empty.className = 'text-xs text-gray-500 dark:text-gray-400 text-center py-8';
+                empty.textContent = activeApprovalSubTab === 'pending'
+                    ? '現在、承認待ちの申請はありません。'
+                    : (activeApprovalSubTab === 'approved' ? '直近の承認済みユーザーはいません。' : '直近の却下済みユーザーはいません。');
+                container.appendChild(empty);
+                return;
+            }
+
+            targetList.forEach(u => {
+                const row = document.createElement('div');
+                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700';
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0';
+
+                const emailP = document.createElement('p');
+                emailP.className = 'font-bold text-sm text-gray-900 dark:text-white truncate';
+                emailP.textContent = u.email || '（メール不明）';
+
+                const timeP = document.createElement('p');
+                timeP.className = 'text-[11px] text-gray-500 dark:text-gray-400 mt-0.5';
+                if (activeApprovalSubTab === 'pending') {
+                    timeP.textContent = `申請日時: ${formatTimestamp(u.createdAt)}`;
+                } else if (activeApprovalSubTab === 'approved') {
+                    timeP.textContent = `申請: ${formatTimestamp(u.createdAt)} / 承認: ${formatTimestamp(u.approvedAt)}`;
+                } else {
+                    timeP.textContent = `申請: ${formatTimestamp(u.createdAt)} / 却下: ${formatTimestamp(u.rejectedAt)}`;
+                }
+
+                info.appendChild(emailP);
+                info.appendChild(timeP);
+                row.appendChild(info);
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-2 flex-shrink-0';
+
+                if (activeApprovalSubTab === 'pending') {
+                    const approveBtn = document.createElement('button');
+                    approveBtn.type = 'button';
+                    approveBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition';
+                    approveBtn.textContent = '承認する';
+                    approveBtn.addEventListener('click', () => updateUserApprovalStatus(u.email, 'approved', approveBtn));
+
+                    const rejectBtn = document.createElement('button');
+                    rejectBtn.type = 'button';
+                    rejectBtn.className = 'px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-bold shadow-sm transition';
+                    rejectBtn.textContent = '却下する';
+                    rejectBtn.addEventListener('click', () => updateUserApprovalStatus(u.email, 'rejected', rejectBtn));
+
+                    actions.appendChild(approveBtn);
+                    actions.appendChild(rejectBtn);
+                } else if (activeApprovalSubTab === 'approved') {
+                    const revertBtn = document.createElement('button');
+                    revertBtn.type = 'button';
+                    revertBtn.className = 'px-3 py-1.5 rounded-xl bg-gray-200 hover:bg-red-100 dark:bg-gray-700 dark:hover:bg-red-900/40 text-gray-700 dark:text-gray-200 hover:text-red-600 text-[11px] font-bold transition';
+                    revertBtn.textContent = '却下に変更';
+                    revertBtn.addEventListener('click', () => updateUserApprovalStatus(u.email, 'rejected', revertBtn));
+                    actions.appendChild(revertBtn);
+                } else {
+                    const reApproveBtn = document.createElement('button');
+                    reApproveBtn.type = 'button';
+                    reApproveBtn.className = 'px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/40 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold transition';
+                    reApproveBtn.textContent = '承認済みに変更';
+                    reApproveBtn.addEventListener('click', () => updateUserApprovalStatus(u.email, 'approved', reApproveBtn));
+                    actions.appendChild(reApproveBtn);
+                }
+
+                row.appendChild(actions);
+                container.appendChild(row);
+            });
+        }
     </script>
 </body>
 </html>
