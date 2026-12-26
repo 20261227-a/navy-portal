@@ -668,6 +668,14 @@
         let portalAuthState = "guest";    // "guest" | "pending" | "rejected" | "approved"
         let lastDeniedStatus = null;      // ログアウト直後のロック表示用 ("pending" | "rejected" | null)
 
+        let unsubPending = null;
+        let unsubApproved = null;
+        let unsubRejected = null;
+        let activeApprovalSubTab = "pending";
+        let pendingUsers = [];
+        let approvedUsers = [];
+        let rejectedUsers = [];
+        
         // --- ユーティリティ ---
         function formatTimestamp(ts) {
             if (!ts || typeof ts.toDate !== 'function') return '日時記録中...';
