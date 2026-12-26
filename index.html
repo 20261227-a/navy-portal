@@ -130,10 +130,10 @@
 
         <!-- ヒーローセクション -->
         <section class="text-center space-y-6 pt-8 pb-4">
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
+            <h1 id="render-hero-title" class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
                 勉強も、遊びも、<br class="md:hidden">すべてが<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-indigo-400 dark:to-cyan-400">繋がる。</span>
             </h1>
-            <p class="max-w-2xl mx-auto text-gray-600 dark:text-gray-400 text-sm md:text-base font-medium leading-relaxed">
+            <p id="render-hero-desc" class="max-w-2xl mx-auto text-gray-600 dark:text-gray-400 text-sm md:text-base font-medium leading-relaxed">
                 毎日の学習をサポートするツールから、仲間と繋がる多機能チャット、そして熱いチェス対局まで。<br class="hidden md:block">
                 Navy Portalは、あなたのスクールライフをハックする4つのアプリをまとめた総合ハブです。<br class="hidden md:block">
                 <span class="font-bold text-indigo-600 dark:text-indigo-400">1つの共通アカウント</span>で、全ての世界へシームレスにアクセスしましょう。
@@ -146,7 +146,7 @@
                 <h2 class="text-2xl md:text-3xl font-bold mb-3 flex items-center justify-center gap-2">
                     <span>🔄</span> Navy エコシステム
                 </h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                <p id="render-ecosystem-desc" class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                     各アプリは単独でも便利ですが、連携することで真の力を発揮します。<br class="hidden md:block">
                     1つのアカウントで全てのアプリにログインでき、勉強で得た成果（コイン）がチャットアプリのカスタマイズやVIP権に直結。<br class="hidden md:block">
                     学ぶことと遊ぶことがシームレスに繋がる、独自の経済圏を体験してください。
@@ -200,85 +200,8 @@
             <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
                 <span>📱</span> Apps
             </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <!-- 中3ナビ -->
-                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-3xl shadow-lg flex-shrink-0">🎓</div>
-                        <div>
-                            <h3 class="text-xl font-extrabold dark:text-white">中3ナビ</h3>
-                            <p class="text-xs font-bold text-blue-600 dark:text-cyan-400 mt-1">クイズとAIで、楽しく確かな学力を。</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
-                        4択クイズやAIのアシストを活用して効率的に学習できるテスト対策アプリ。友達との白熱したクイズ対戦機能もあり、遊び感覚でモチベーションを高めながら確かな学力を身につけることができます。
-                    </p>
-                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/test-prep-app/" class="app-launch-link block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
-                            アプリを開く ➔
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Navy Chat -->
-                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full -z-10"></div>
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl shadow-lg flex-shrink-0">💬</div>
-                        <div>
-                            <h3 class="text-xl font-extrabold dark:text-white flex items-center gap-2">Navy Chat <span class="bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-400 text-[10px] px-2 py-0.5 rounded-full font-bold">Core</span></h3>
-                            <p class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mt-1">仲間と繋がり、毎日をもっと楽しく。</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
-                        リアルタイムなコミュニケーションをメインとした多機能チャットアプリ。日常のやり取りはもちろん、スケジュールを共有できる<span class="font-bold text-gray-700 dark:text-gray-300">カレンダー機能</span>も搭載。稼いだコインで特別なスキンや機能が使える<span class="font-bold text-amber-600 dark:text-amber-400">VIP会員</span>になったり、チャットの合間にチェスで対戦することも可能です。
-                    </p>
-                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/chat-app/" class="app-launch-link block w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-center font-bold rounded-xl shadow-md transition text-sm">
-                            アプリを開く ➔
-                        </a>
-                    </div>
-                </div>
-
-                <!-- FocusNote -->
-                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-3xl shadow-lg flex-shrink-0">📓</div>
-                        <div>
-                            <h3 class="text-xl font-extrabold dark:text-white">FocusNote</h3>
-                            <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">フタを閉じて、極限の集中を。</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
-                        Chromebookのフタを閉じて「紙とペンの勉強」に向き合うための専用トラッカー。集中した時間は1分＝1コインに変換され、Navy Chatのアイテム購入に使用できます。別タブを検知するサボり防止機能付き。
-                    </p>
-                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/focus-note/" class="app-launch-link block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
-                            アプリを開く ➔
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Stealth Scholar -->
-                <div class="app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-3xl shadow-lg border border-gray-600 flex-shrink-0">🕵️</div>
-                        <div>
-                            <h3 class="text-xl font-extrabold dark:text-white">Stealth Scholar</h3>
-                            <p class="text-xs font-bold text-gray-500 dark:text-gray-400 mt-1">こっそり賢く、盤面を支配する。</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">
-                        友達とのチェス対局を裏で密かにアシストする強力な解析ツール。Stockfishエンジンを搭載し、リアルタイムな形勢判断や候補手表示に加え、バレない「次善手」の意図的な提案であなたを勝利へ導きます。
-                    </p>
-                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <a href="/stealth-scholar/" class="app-launch-link block w-full py-3 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-center font-bold rounded-xl transition text-sm text-gray-800 dark:text-gray-200">
-                            アプリを開く ➔
-                        </a>
-                    </div>
-                </div>
-
+            <div id="render-app-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <p class="text-sm text-gray-500 col-span-full text-center py-10">アプリを読み込み中...</p>
             </div>
         </section>
     </main>
@@ -474,13 +397,122 @@
                     </div>
                 </div>
 
-                <!-- ④ ページ編集（Phase 3準備中） -->
-                <div id="admin-tab-pages" class="hidden py-12 text-center space-y-2">
-                    <p class="text-3xl">📝</p>
-                    <p class="font-bold text-gray-800 dark:text-gray-200">ページ編集</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Phase 3 で実装予定です。</p>
+                <!-- ④ ページ編集 -->
+                <div id="admin-tab-pages" class="hidden space-y-6">
+                    <!-- ページテキスト設定 -->
+                    <div class="bg-gray-50 dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-inner">
+                        <h4 class="font-bold text-gray-900 dark:text-white text-base mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">🌐 ページテキスト設定</h4>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">トップ見出し（前半）</label>
+                                    <input type="text" id="edit-hero-title" class="w-full p-2.5 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">トップ見出し（強調グラデーション部分）</label>
+                                    <input type="text" id="edit-hero-highlight" class="w-full p-2.5 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">トップ説明文</label>
+                                <textarea id="edit-hero-desc" rows="3" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">エコシステム説明文</label>
+                                <textarea id="edit-ecosystem-desc" rows="3" class="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"></textarea>
+                            </div>
+                            <button id="save-page-text-btn" onclick="savePageText()" type="button" class="w-full py-2.5 bg-gray-800 hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600 text-white font-bold rounded-xl shadow transition text-sm">テキストを保存・反映する</button>
+                        </div>
+                    </div>
+
+                    <!-- アプリ管理 -->
+                    <div class="bg-gray-50 dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-inner">
+                        <div class="flex justify-between items-center mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-900 dark:text-white text-base">📱 アプリカード管理</h4>
+                            <button onclick="openAppEditModal()" type="button" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition">＋ 新規追加</button>
+                        </div>
+                        <div id="admin-apps-list" class="space-y-2 max-h-[40vh] overflow-y-auto pr-2">
+                            <!-- アプリリストがここに生成されます -->
+                        </div>
+                        <!-- 初期化用ボタン（アプリが0件の時だけ表示されます） -->
+                        <div id="init-apps-container" class="hidden text-center mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+                            <p class="text-[11px] font-bold text-gray-500 mb-2">※アプリが1つも登録されていません。</p>
+                            <button onclick="initializeDefaultApps()" type="button" class="text-xs px-4 py-2 font-bold bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition">📦 デフォルトの4アプリを自動登録する</button>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- 5. アプリ編集モーダル -->
+    <div id="app-edit-modal" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkpanel w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
+                <h3 id="app-edit-modal-title" class="text-lg font-extrabold text-gray-900 dark:text-white">アプリ追加</h3>
+                <button type="button" data-close-modal="app-edit-modal" class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+            <input type="hidden" id="edit-app-id">
+            <div class="space-y-3 max-h-[65vh] overflow-y-auto pr-2 pb-2">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">アプリ名</label>
+                        <input type="text" id="edit-app-name" class="w-full p-2.5 text-sm font-bold rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">バッジ (任意, 例: Core)</label>
+                        <input type="text" id="edit-app-badge" class="w-full p-2.5 text-sm font-bold rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">サブタイトル (一言説明)</label>
+                    <input type="text" id="edit-app-subtitle" class="w-full p-2.5 text-sm font-bold rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">詳細説明文</label>
+                    <textarea id="edit-app-description" rows="3" class="w-full p-2.5 text-sm rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">アイコン</label>
+                        <select id="edit-app-icon" class="w-full p-2.5 text-sm font-bold rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white">
+                            <option value="🎓">🎓 アカデミック</option>
+                            <option value="💬">💬 チャット</option>
+                            <option value="📓">📓 ノート</option>
+                            <option value="🕵️">🕵️ ステルス/AI</option>
+                            <option value="🎮">🎮 ゲーム</option>
+                            <option value="📅">📅 カレンダー</option>
+                            <option value="💡">💡 アイデア</option>
+                            <option value="🚀">🚀 ロケット</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">テーマカラー</label>
+                        <select id="edit-app-color" class="w-full p-2.5 text-sm font-bold rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white">
+                            <option value="blue">ブルー</option>
+                            <option value="indigo">インディゴ</option>
+                            <option value="emerald">エメラルド</option>
+                            <option value="gray">グレー(ダーク)</option>
+                            <option value="amber">アンバー(オレンジ)</option>
+                            <option value="rose">ローズ(レッド)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-gray-400">URLパス (例: /chat-app/)</label>
+                    <input type="text" id="edit-app-url" class="w-full p-2.5 text-sm font-bold rounded-xl border bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 dark:text-white">
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-700 mt-2">
+                    <span class="text-sm font-bold text-gray-900 dark:text-white">公開状態（非公開で隠せます）</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="edit-app-isactive" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                </div>
+            </div>
+            <button id="save-app-btn" onclick="saveApp()" type="button" class="w-full py-3 mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition text-sm">
+                保存する
+            </button>
         </div>
     </div>
     
@@ -645,109 +677,11 @@
         let approvedUsers = [];
         let rejectedUsers = [];
 
-        // アプリランチャーの元のラベルを記憶
-        const appLinks = document.querySelectorAll('.app-launch-link');
-        appLinks.forEach(link => {
-            link.dataset.defaultText = link.textContent.trim();
-        });
-
-        // --- ユーティリティ ---
-        function formatTimestamp(ts) {
-            if (!ts || typeof ts.toDate !== 'function') return '日時記録中...';
-            const d = ts.toDate();
-            const pad = n => String(n).padStart(2, '0');
-            return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-        }
-
-        function getAuthErrorMessage(err) {
-            switch (err?.code) {
-                case 'auth/invalid-email': return 'メールアドレスの形式が正しくありません。';
-                case 'auth/email-already-in-use': return 'このメールアドレスは既に登録されています。ログイン画面から承認状況を確認してください。';
-                case 'auth/weak-password': return 'パスワードは6文字以上で設定してください。';
-                case 'auth/invalid-credential':
-                case 'auth/wrong-password':
-                case 'auth/user-not-found': return 'メールアドレスまたはパスワードが違います。';
-                case 'auth/too-many-requests': return '試行回数が多すぎます。少し時間をおいてからお試しください。';
-                default: return `エラーが発生しました: ${err?.message || '不明なエラー'}`;
-            }
-        }
-
-        function resolveApprovalStatus(docSnap, email) {
-            if (email === ADMIN_EMAIL) return "approved";
-            if (!docSnap.exists()) return "approved"; // ドキュメント未作成の既存ユーザー
-            const status = docSnap.data().status;
-            if (!status) return "approved";           // status未設定の既存ユーザー
-            return status;
-        }
-
-        // --- モーダル開閉 ---
-        function openModal(id) {
-            document.getElementById(id)?.classList.remove('hidden');
-        }
-        function closeModal(id) {
-            document.getElementById(id)?.classList.add('hidden');
-            if (id === 'admin-modal') {
-                stopAdminHistoryListeners();
-            }
-        }
-
-        document.querySelectorAll('[data-close-modal]').forEach(btn => {
-            btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-        });
-        ['login-modal', 'passphrase-modal', 'signup-modal', 'admin-modal'].forEach(id => {
-            const modal = document.getElementById(id);
-            modal?.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal(id);
-            });
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                ['login-modal', 'passphrase-modal', 'signup-modal', 'admin-modal'].forEach(closeModal);
-            }
-        });
-
-        function showInlineError(elId, msg, isWarning = false) {
-            const el = document.getElementById(elId);
-            if (!el) return;
-            el.className = isWarning
-                ? 'text-xs font-bold p-3 rounded-xl border bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800'
-                : 'text-xs font-bold p-3 rounded-xl border bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800';
-            el.textContent = msg;
-        }
-        function hideInlineError(elId) {
-            const el = document.getElementById(elId);
-            if (!el) return;
-            el.classList.add('hidden');
-            el.textContent = '';
-        }
-
-        // --- ポータル上部のステータスバナー ---
-        function showStatusBanner(type, message, dismissible = false) {
-            const banner = document.getElementById('portal-status-banner');
-            const text = document.getElementById('portal-status-text');
-            const closeBtn = document.getElementById('portal-status-close');
-            if (!banner || !text || !closeBtn) return;
-
-            const styleMap = {
-                welcome: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-emerald-400 shadow-lg',
-                approved: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800',
-                pending: 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-700',
-                rejected: 'bg-red-50 text-red-800 border-red-300 dark:bg-red-900/30 dark:text-red-200 dark:border-red-700',
-                info: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-700'
-            };
-
-            banner.className = `rounded-2xl p-4 border shadow-sm flex items-center justify-between gap-3 text-sm font-bold transition-all ${styleMap[type] || styleMap.info}`;
-            text.textContent = message;
-            closeBtn.classList.toggle('hidden', !dismissible);
-        }
-        function hideStatusBanner() {
-            document.getElementById('portal-status-banner')?.classList.add('hidden');
-        }
-        document.getElementById('portal-status-close')?.addEventListener('click', hideStatusBanner);
-
-        // --- アプリランチャーのロック制御 ---
-        function updateAppCardsUI() {
-            appLinks.forEach(link => {
+        // --- アプリランチャーのロック制御（動的生成対応版） ---
+        window.updateAppCardsUI = function() {
+            document.querySelectorAll('.app-launch-link').forEach(link => {
+                if(!link.dataset.defaultText) link.dataset.defaultText = link.textContent.trim();
+                
                 if (portalAuthState === 'approved') {
                     link.classList.remove('opacity-60', 'cursor-not-allowed');
                     link.textContent = link.dataset.defaultText;
@@ -762,24 +696,27 @@
                     link.textContent = '🔒 ログインして開く ➔';
                 }
             });
-        }
+        };
 
-        appLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                if (portalAuthState === 'approved') return; // 承認済みならそのまま遷移
-                e.preventDefault();
-                if (lastDeniedStatus === 'pending') {
-                    showStatusBanner('pending', '⏳ 現在、管理者の承認待ちです。承認後に再度ログインしてください。');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else if (lastDeniedStatus === 'rejected') {
-                    showStatusBanner('rejected', '❌ この登録申請は承認されませんでした。');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                    hideInlineError('login-error');
-                    showInlineError('login-error', 'アプリを開くにはログインしてください。', true);
-                    openModal('login-modal');
-                }
-            });
+        // アプリボタンクリックのグローバル監視
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('.app-launch-link');
+            if (!link) return;
+            
+            if (portalAuthState === 'approved') return; // 承認済みならhrefへ遷移
+            
+            e.preventDefault();
+            if (lastDeniedStatus === 'pending') {
+                showStatusBanner('pending', '⏳ 現在、管理者の承認待ちです。承認後に再度ログインしてください。');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (lastDeniedStatus === 'rejected') {
+                showStatusBanner('rejected', '❌ この登録申請は承認されませんでした。');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                hideInlineError('login-error');
+                showInlineError('login-error', 'アプリを開くにはログインしてください。', true);
+                openModal('login-modal');
+            }
         });
 
         // --- ヘッダーボタンイベント ---
@@ -1358,6 +1295,276 @@
                 container.appendChild(row);
             });
         }
+
+        // =========================================================================
+        // Phase 3: ポータル動的化 (CMS機能)
+        // =========================================================================
+        let currentPortalSettings = {};
+        let currentPortalApps = [];
+
+        // --- 1. Firestoreからのリアルタイム監視 ---
+        function startPortalDataListeners() {
+            // テキスト設定の監視
+            onSnapshot(doc(db, 'portal_settings', 'main'), (snap) => {
+                if (snap.exists()) {
+                    currentPortalSettings = snap.data();
+                } else {
+                    currentPortalSettings = {
+                        heroTitleMain: "勉強も、遊びも、すべてが",
+                        heroTitleHighlight: "繋がる。",
+                        heroDesc: "毎日の学習をサポートするツールから、仲間と繋がる多機能チャット、そして熱いチェス対局まで。\nNavy Portalは、あなたのスクールライフをハックする4つのアプリをまとめた総合ハブです。\n1つの共通アカウントで、全ての世界へシームレスにアクセスしましょう。",
+                        ecosystemDesc: "各アプリは単独でも便利ですが、連携することで真の力を発揮します。\n1つのアカウントで全てのアプリにログインでき、勉強で得た成果（コイン）がチャットアプリのカスタマイズやVIP権に直結。\n学ぶことと遊ぶことがシームレスに繋がる、独自の経済圏を体験してください。"
+                    };
+                }
+                renderPortalSettings(currentPortalSettings);
+                
+                // 管理者画面が開かれていれば入力欄も更新
+                if (!document.getElementById('admin-tab-pages').classList.contains('hidden')) {
+                    document.getElementById('edit-hero-title').value = currentPortalSettings.heroTitleMain || '';
+                    document.getElementById('edit-hero-highlight').value = currentPortalSettings.heroTitleHighlight || '';
+                    document.getElementById('edit-hero-desc').value = currentPortalSettings.heroDesc || '';
+                    document.getElementById('edit-ecosystem-desc').value = currentPortalSettings.ecosystemDesc || '';
+                }
+            });
+
+            // アプリ一覧の監視
+            onSnapshot(collection(db, 'portal_apps'), (snap) => {
+                currentPortalApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                currentPortalApps.sort((a, b) => (a.order || 0) - (b.order || 0)); // order順に並び替え
+                
+                renderPortalApps();
+                
+                if (!document.getElementById('admin-tab-pages').classList.contains('hidden')) {
+                    renderAdminAppsList();
+                }
+            });
+        }
+
+        // 初期化実行
+        startPortalDataListeners();
+
+        // --- 2. 画面描画ロジック ---
+        function renderPortalSettings(data) {
+            const title = document.getElementById('render-hero-title');
+            if (title && data.heroTitleMain) {
+                title.innerHTML = `${data.heroTitleMain}<br class="md:hidden"><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-indigo-400 dark:to-cyan-400">${data.heroTitleHighlight}</span>`;
+            }
+            const hDesc = document.getElementById('render-hero-desc');
+            if (hDesc && data.heroDesc) hDesc.innerHTML = data.heroDesc.replace(/\n/g, '<br class="hidden md:block">');
+            
+            const eDesc = document.getElementById('render-ecosystem-desc');
+            if (eDesc && data.ecosystemDesc) eDesc.innerHTML = data.ecosystemDesc.replace(/\n/g, '<br class="hidden md:block">');
+        }
+
+        function renderPortalApps() {
+            const container = document.getElementById('render-app-grid');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const activeApps = currentPortalApps.filter(app => app.isActive !== false); // 未設定(undefined)は表示
+
+            if (activeApps.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 dark:text-gray-400 col-span-full text-center font-bold py-12">現在公開中のアプリはありません。</p>';
+                return;
+            }
+
+            const cMap = {
+                blue: { bg: 'from-cyan-400 to-blue-500', text: 'text-blue-600 dark:text-cyan-400', btn: 'bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200' },
+                indigo: { bg: 'from-indigo-500 to-purple-600', text: 'text-indigo-600 dark:text-indigo-400', btn: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md' },
+                emerald: { bg: 'from-emerald-400 to-teal-600', text: 'text-emerald-600 dark:text-emerald-400', btn: 'bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200' },
+                gray: { bg: 'from-gray-700 to-gray-900 border border-gray-600', text: 'text-gray-500 dark:text-gray-400', btn: 'bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200' },
+                amber: { bg: 'from-amber-400 to-orange-500', text: 'text-amber-600 dark:text-amber-400', btn: 'bg-amber-500 hover:bg-amber-600 text-white shadow-md' },
+                rose: { bg: 'from-rose-400 to-pink-600', text: 'text-rose-600 dark:text-rose-400', btn: 'bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200' }
+            };
+
+            activeApps.forEach(app => {
+                const colors = cMap[app.color] || cMap['blue'];
+                const badgeStr = app.badge ? `<span class="bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-400 text-[10px] px-2 py-0.5 rounded-full font-bold">${app.badge}</span>` : '';
+                const decoStr = app.color === 'indigo' ? `<div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full -z-10"></div>` : '';
+
+                const card = document.createElement('div');
+                card.className = 'app-card bg-white dark:bg-darkpanel p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col h-full relative overflow-hidden';
+                card.innerHTML = `
+                    ${decoStr}
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="app-icon-wrap w-16 h-16 rounded-2xl bg-gradient-to-br ${colors.bg} flex items-center justify-center text-3xl shadow-lg flex-shrink-0">${app.icon}</div>
+                        <div>
+                            <h3 class="text-xl font-extrabold dark:text-white flex items-center gap-2">${app.name} ${badgeStr}</h3>
+                            <p class="text-xs font-bold ${colors.text} mt-1">${app.subtitle || ''}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-1 leading-relaxed">${app.description || ''}</p>
+                    <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+                        <a href="${app.url}" class="app-launch-link block w-full py-3 text-center font-bold rounded-xl transition text-sm ${colors.btn}">アプリを開く ➔</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            window.updateAppCardsUI();
+        }
+
+        // --- 3. 管理者アクション（CMS保存・反映） ---
+        window.savePageText = async function() {
+            const btn = document.getElementById('save-page-text-btn');
+            btn.textContent = '保存中...'; btn.disabled = true;
+            try {
+                await setDoc(doc(db, 'portal_settings', 'main'), {
+                    heroTitleMain: document.getElementById('edit-hero-title').value,
+                    heroTitleHighlight: document.getElementById('edit-hero-highlight').value,
+                    heroDesc: document.getElementById('edit-hero-desc').value,
+                    ecosystemDesc: document.getElementById('edit-ecosystem-desc').value
+                }, { merge: true });
+                alert('ページテキストを保存しました！');
+            } catch(e) { alert('エラー: ' + e.message); }
+            btn.textContent = 'テキストを保存・反映する'; btn.disabled = false;
+        };
+
+        // 管理者タブ④を開いたときに初期データ入力＆リスト生成
+        document.getElementById('admin-tab-btn-pages')?.addEventListener('click', () => {
+            document.getElementById('edit-hero-title').value = currentPortalSettings.heroTitleMain || '';
+            document.getElementById('edit-hero-highlight').value = currentPortalSettings.heroTitleHighlight || '';
+            document.getElementById('edit-hero-desc').value = currentPortalSettings.heroDesc || '';
+            document.getElementById('edit-ecosystem-desc').value = currentPortalSettings.ecosystemDesc || '';
+            renderAdminAppsList();
+        });
+
+        function renderAdminAppsList() {
+            const container = document.getElementById('admin-apps-list');
+            const initBox = document.getElementById('init-apps-container');
+            if(!container) return;
+            container.innerHTML = '';
+            
+            if (currentPortalApps.length === 0) {
+                initBox.classList.remove('hidden');
+                return;
+            }
+            initBox.classList.add('hidden');
+
+            currentPortalApps.forEach((app, index) => {
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between gap-3 p-3 rounded-xl border ${app.isActive === false ? 'bg-gray-100 border-gray-200 opacity-60 dark:bg-gray-800 dark:border-gray-700' : 'bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700'}`;
+                
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-2xl">${app.icon}</span>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-gray-900 dark:text-white truncate">${app.name} <span class="text-[10px] text-gray-400 font-normal ml-1">ID:${app.id.slice(0,5)}</span></p>
+                            <p class="text-[11px] font-bold mt-0.5 ${app.isActive === false ? 'text-red-500' : 'text-emerald-600'}">${app.isActive === false ? '非公開' : '公開中'}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <div class="flex flex-col mr-2">
+                            <button onclick="moveAppOrder('${app.id}', 'up')" class="text-gray-400 hover:text-indigo-600 text-lg leading-none p-0.5" ${index === 0 ? 'disabled opacity-30' : ''}>▲</button>
+                            <button onclick="moveAppOrder('${app.id}', 'down')" class="text-gray-400 hover:text-indigo-600 text-lg leading-none p-0.5" ${index === currentPortalApps.length - 1 ? 'disabled opacity-30' : ''}>▼</button>
+                        </div>
+                        <button onclick="openAppEditModal('${app.id}')" class="px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded text-[11px] font-bold dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-200 transition">編集</button>
+                        <button onclick="deleteApp('${app.id}')" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded text-[11px] font-bold dark:bg-red-900/30 dark:hover:bg-red-900/50 dark:text-red-400 transition">削除</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        window.openAppEditModal = function(appId = null) {
+            if (appId) {
+                const app = currentPortalApps.find(a => a.id === appId);
+                document.getElementById('app-edit-modal-title').textContent = 'アプリ編集';
+                document.getElementById('edit-app-id').value = app.id;
+                document.getElementById('edit-app-name').value = app.name;
+                document.getElementById('edit-app-badge').value = app.badge || '';
+                document.getElementById('edit-app-subtitle').value = app.subtitle || '';
+                document.getElementById('edit-app-description').value = app.description || '';
+                document.getElementById('edit-app-icon').value = app.icon || '🎓';
+                document.getElementById('edit-app-color').value = app.color || 'blue';
+                document.getElementById('edit-app-url').value = app.url || '';
+                document.getElementById('edit-app-isactive').checked = app.isActive !== false;
+            } else {
+                document.getElementById('app-edit-modal-title').textContent = 'アプリ追加';
+                document.getElementById('edit-app-id').value = '';
+                document.getElementById('edit-app-name').value = '';
+                document.getElementById('edit-app-badge').value = '';
+                document.getElementById('edit-app-subtitle').value = '';
+                document.getElementById('edit-app-description').value = '';
+                document.getElementById('edit-app-icon').value = '🎓';
+                document.getElementById('edit-app-color').value = 'blue';
+                document.getElementById('edit-app-url').value = '';
+                document.getElementById('edit-app-isactive').checked = true;
+            }
+            openModal('app-edit-modal');
+        };
+
+        window.saveApp = async function() {
+            const btn = document.getElementById('save-app-btn');
+            btn.textContent = '保存中...'; btn.disabled = true;
+            
+            const id = document.getElementById('edit-app-id').value;
+            const data = {
+                name: document.getElementById('edit-app-name').value,
+                badge: document.getElementById('edit-app-badge').value,
+                subtitle: document.getElementById('edit-app-subtitle').value,
+                description: document.getElementById('edit-app-description').value,
+                icon: document.getElementById('edit-app-icon').value,
+                color: document.getElementById('edit-app-color').value,
+                url: document.getElementById('edit-app-url').value,
+                isActive: document.getElementById('edit-app-isactive').checked
+            };
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'portal_apps', id), data);
+                } else {
+                    // 新規追加（並び順を末尾に設定）
+                    data.order = currentPortalApps.length > 0 ? Math.max(...currentPortalApps.map(a => a.order || 0)) + 1 : 1;
+                    await setDoc(doc(collection(db, 'portal_apps')), data);
+                }
+                closeModal('app-edit-modal');
+            } catch(e) { alert('エラー: ' + e.message); }
+            
+            btn.textContent = '保存する'; btn.disabled = false;
+        };
+
+        window.deleteApp = async function(id) {
+            if(!confirm('本当にこのアプリを削除しますか？\n（非公開スイッチをオフにするだけでも一覧から隠すことができます）')) return;
+            try {
+                await deleteDoc(doc(db, 'portal_apps', id));
+            } catch(e) { alert('削除エラー: ' + e.message); }
+        };
+
+        window.moveAppOrder = async function(id, direction) {
+            const index = currentPortalApps.findIndex(a => a.id === id);
+            if (index < 0) return;
+            if (direction === 'up' && index === 0) return;
+            if (direction === 'down' && index === currentPortalApps.length - 1) return;
+
+            const targetIndex = direction === 'up' ? index - 1 : index + 1;
+            const currentApp = currentPortalApps[index];
+            const targetApp = currentPortalApps[targetIndex];
+
+            const currentOrder = currentApp.order ?? index;
+            const targetOrder = targetApp.order ?? targetIndex;
+
+            try {
+                await updateDoc(doc(db, 'portal_apps', currentApp.id), { order: targetOrder });
+                await updateDoc(doc(db, 'portal_apps', targetApp.id), { order: currentOrder });
+            } catch (err) { alert('並び替えエラー: ' + err.message); }
+        };
+
+        // --- 管理者サポート：デフォルトアプリの一括登録 ---
+        window.initializeDefaultApps = async function() {
+            if(!confirm('現在の4つのデフォルトアプリをデータベースに一括登録しますか？')) return;
+            const defaults = [
+                { name: "中3ナビ", subtitle: "クイズとAIで、楽しく確かな学力を。", description: "4択クイズやAIのアシストを活用して効率的に学習できるテスト対策アプリ。友達との白熱したクイズ対戦機能もあり、モチベーションを高めながら学力を身につけることができます。", icon: "🎓", color: "blue", url: "/test-prep-app/", order: 1, isActive: true },
+                { name: "Navy Chat", badge: "Core", subtitle: "仲間と繋がり、毎日をもっと楽しく。", description: "リアルタイムなコミュニケーションをメインとした多機能チャットアプリ。日常のやり取りはもちろん、カレンダー機能も搭載。稼いだコインでVIP会員になったり、合間にチェス対戦も可能です。", icon: "💬", color: "indigo", url: "/chat-app/", order: 2, isActive: true },
+                { name: "FocusNote", subtitle: "フタを閉じて、極限の集中を。", description: "Chromebookのフタを閉じて「紙とペンの勉強」に向き合うための専用トラッカー。集中した時間は1分＝1コインに変換され、Navy Chatのアイテム購入に使用できます。サボり防止機能付き。", icon: "📓", color: "emerald", url: "/focus-note/", order: 3, isActive: true },
+                { name: "Stealth Scholar", subtitle: "こっそり賢く、盤面を支配する。", description: "友達とのチェス対局を裏で密かにアシストする強力な解析ツール。Stockfishエンジンを搭載し、リアルタイムな形勢判断や候補手表示に加え、バレない「次善手」の意図的な提案で勝利へ導きます。", icon: "🕵️", color: "gray", url: "/stealth-scholar/", order: 4, isActive: true }
+            ];
+            try {
+                for (const app of defaults) {
+                    await setDoc(doc(collection(db, 'portal_apps')), app);
+                }
+                alert('初期データを投入しました！');
+            } catch(e) { alert('エラー: ' + e.message); }
+        };
     </script>
 
     <!-- 共通：サーバー上限エラー＆アカウント停止 画面 -->
