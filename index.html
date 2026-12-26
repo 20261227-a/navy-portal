@@ -555,13 +555,17 @@
             } else if (type === 'maintenance') {
                 icon.textContent = '🚧';
                 title.textContent = 'メンテナンス中';
-                // 管理者が入力した改行を <br> に変換して表示
-                desc.innerHTML = customMsg ? customMsg.replace(/\n/g, '<br>') : '現在メンテナンス中です。<br>しばらくお待ちください。';
+                // エラー回避：確実に文字列として扱い、空欄の場合はデフォルト文章にする
+                const msgStr = typeof customMsg === 'string' ? customMsg : (customMsg ? String(customMsg) : '');
+                desc.innerHTML = msgStr ? msgStr.replace(/\n/g, '<br>') : '現在メンテナンス中です。<br>しばらくお待ちください。';
             }
         };
 
-        // ===== 【追加】リアルタイム・メンテナンス監視 =====
+        // ===== 【追加】リアルタイム・メンテナンス監視（スケジュール自動連動版） =====
         let unsubMaintenanceMode = null;
+        let maintCheckInterval = null;
+        let currentMaintConfig = null;
+        
         window.startMaintenanceListener = function(email) {
             if (unsubMaintenanceMode) return;
             
@@ -569,9 +573,31 @@
             const MAIN_ADMINS = ['tkszk.junjun.0753@gmail.com', 'mazza.deluxe77@gmail.com'];
             if (MAIN_ADMINS.includes(email)) return;
 
-            unsubMaintenanceMode = onSnapshot(doc(db, 'chatApp_settings', 'maintenance'), (snap) => {
-                if (snap.exists() && snap.data().isActive) {
-                    window.showGlobalLock('maintenance', snap.data().message);
+            // 定期的に現在時刻と設定期間を比較するロジック
+            const checkSchedule = () => {
+                if (!currentMaintConfig) return;
+                
+                const now = new Date();
+                let isScheduled = false;
+                
+                // 開始日時が設定されているか
+                if (currentMaintConfig.autoStart) {
+                    const startDate = new Date(currentMaintConfig.autoStart);
+                    if (now >= startDate) {
+                        isScheduled = true;
+                        // 終了日時が設定されており、現在時刻がそれを過ぎていたら解除
+                        if (currentMaintConfig.autoEnd) {
+                            const endDate = new Date(currentMaintConfig.autoEnd);
+                            if (now > endDate) {
+                                isScheduled = false;
+                            }
+                        }
+                    }
+                }
+
+                // 強制ONスイッチがオン、またはスケジュール期間内ならロック
+                if (currentMaintConfig.isActive || isScheduled) {
+                    window.showGlobalLock('maintenance', currentMaintConfig.message);
                 } else {
                     // メンテナンスが解除された場合、既にロック画面が出ていれば自動リロードして復帰
                     const screen = document.getElementById('global-lock-screen');
@@ -579,14 +605,24 @@
                         location.reload();
                     }
                 }
+            };
+
+            unsubMaintenanceMode = onSnapshot(doc(db, 'chatApp_settings', 'maintenance'), (snap) => {
+                if (snap.exists()) {
+                    currentMaintConfig = snap.data();
+                    checkSchedule(); // データが更新された瞬間に一度チェックする
+                }
             }, (err) => {
-                // ここで通信エラーが起きた場合は自動防衛モード発動
                 if (err.code === 'resource-exhausted' || err.message?.includes('quota')) {
                     window.showGlobalLock('quota');
                 }
             });
+            
+            // アプリ起動中、10秒ごとに時計を監視して自動発動/解除させる
+            if (maintCheckInterval) clearInterval(maintCheckInterval);
+            maintCheckInterval = setInterval(checkSchedule, 10000);
         };
-
+        
         document.getElementById('lock-logout-btn')?.addEventListener('click', () => {
             signOut(auth).then(() => location.reload());
         });
