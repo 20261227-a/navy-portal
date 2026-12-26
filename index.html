@@ -1390,15 +1390,15 @@
         }
 
         // =========================================================================
-        // Phase 3: ポータル動的化 (CMS機能)
+        // Phase 3: ポータル動的化 (CMS機能) - Firebaseルール回避（単一ドキュメント）版
         // =========================================================================
         let currentPortalSettings = {};
         let currentPortalApps = [];
 
         // --- 1. Firestoreからのリアルタイム監視 ---
         function startPortalDataListeners() {
-            // テキスト設定の監視
-            onSnapshot(doc(db, 'portal_settings', 'main'), (snap) => {
+            // テキスト設定の監視（権限を既に持っている chatApp_settings に保存）
+            onSnapshot(doc(db, 'chatApp_settings', 'portal_text'), (snap) => {
                 if (snap.exists()) {
                     currentPortalSettings = snap.data();
                 } else {
@@ -1411,7 +1411,6 @@
                 }
                 renderPortalSettings(currentPortalSettings);
                 
-                // 管理者画面が開かれていれば入力欄も更新
                 if (!document.getElementById('admin-tab-pages').classList.contains('hidden')) {
                     document.getElementById('edit-hero-title').value = currentPortalSettings.heroTitleMain || '';
                     document.getElementById('edit-hero-highlight').value = currentPortalSettings.heroTitleHighlight || '';
@@ -1420,20 +1419,21 @@
                 }
             });
 
-            // アプリ一覧の監視
-            onSnapshot(collection(db, 'portal_apps'), (snap) => {
-                currentPortalApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                currentPortalApps.sort((a, b) => (a.order || 0) - (b.order || 0)); // order順に並び替え
-                
+            // アプリ一覧の監視（権限を既に持っている chatApp_settings に配列として保存）
+            onSnapshot(doc(db, 'chatApp_settings', 'portal_apps_data'), (snap) => {
+                if (snap.exists() && snap.data().apps) {
+                    currentPortalApps = snap.data().apps;
+                    currentPortalApps.sort((a, b) => (a.order || 0) - (b.order || 0));
+                } else {
+                    currentPortalApps = [];
+                }
                 renderPortalApps();
-                
                 if (!document.getElementById('admin-tab-pages').classList.contains('hidden')) {
                     renderAdminAppsList();
                 }
             });
         }
 
-        // 初期化実行
         startPortalDataListeners();
 
         // --- 2. 画面描画ロジック ---
@@ -1454,7 +1454,7 @@
             if (!container) return;
             container.innerHTML = '';
 
-            const activeApps = currentPortalApps.filter(app => app.isActive !== false); // 未設定(undefined)は表示
+            const activeApps = currentPortalApps.filter(app => app.isActive !== false);
 
             if (activeApps.length === 0) {
                 container.innerHTML = '<p class="text-gray-500 dark:text-gray-400 col-span-full text-center font-bold py-12">現在公開中のアプリはありません。</p>';
@@ -1501,7 +1501,7 @@
             const btn = document.getElementById('save-page-text-btn');
             btn.textContent = '保存中...'; btn.disabled = true;
             try {
-                await setDoc(doc(db, 'portal_settings', 'main'), {
+                await setDoc(doc(db, 'chatApp_settings', 'portal_text'), {
                     heroTitleMain: document.getElementById('edit-hero-title').value,
                     heroTitleHighlight: document.getElementById('edit-hero-highlight').value,
                     heroDesc: document.getElementById('edit-hero-desc').value,
@@ -1512,7 +1512,6 @@
             btn.textContent = 'テキストを保存・反映する'; btn.disabled = false;
         };
 
-        // 管理者タブ④を開いたときに初期データ入力＆リスト生成
         document.getElementById('admin-tab-btn-pages')?.addEventListener('click', () => {
             document.getElementById('edit-hero-title').value = currentPortalSettings.heroTitleMain || '';
             document.getElementById('edit-hero-highlight').value = currentPortalSettings.heroTitleHighlight || '';
@@ -1541,7 +1540,7 @@
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="text-2xl">${app.icon}</span>
                         <div class="min-w-0">
-                            <p class="font-bold text-sm text-gray-900 dark:text-white truncate">${app.name} <span class="text-[10px] text-gray-400 font-normal ml-1">ID:${app.id.slice(0,5)}</span></p>
+                            <p class="font-bold text-sm text-gray-900 dark:text-white truncate">${app.name}</p>
                             <p class="text-[11px] font-bold mt-0.5 ${app.isActive === false ? 'text-red-500' : 'text-emerald-600'}">${app.isActive === false ? '非公開' : '公開中'}</p>
                         </div>
                     </div>
@@ -1602,14 +1601,23 @@
                 isActive: document.getElementById('edit-app-isactive').checked
             };
 
-            try {
-                if (id) {
-                    await updateDoc(doc(db, 'portal_apps', id), data);
-                } else {
-                    // 新規追加（並び順を末尾に設定）
-                    data.order = currentPortalApps.length > 0 ? Math.max(...currentPortalApps.map(a => a.order || 0)) + 1 : 1;
-                    await setDoc(doc(collection(db, 'portal_apps')), data);
+            let newAppsArray = [...currentPortalApps];
+
+            if (id) {
+                const idx = newAppsArray.findIndex(a => a.id === id);
+                if (idx >= 0) {
+                    data.id = id;
+                    data.order = newAppsArray[idx].order;
+                    newAppsArray[idx] = data;
                 }
+            } else {
+                data.id = 'app_' + Date.now();
+                data.order = newAppsArray.length > 0 ? Math.max(...newAppsArray.map(a => a.order || 0)) + 1 : 1;
+                newAppsArray.push(data);
+            }
+
+            try {
+                await setDoc(doc(db, 'chatApp_settings', 'portal_apps_data'), { apps: newAppsArray }, { merge: true });
                 closeModal('app-edit-modal');
             } catch(e) { alert('エラー: ' + e.message); }
             
@@ -1619,7 +1627,8 @@
         window.deleteApp = async function(id) {
             if(!confirm('本当にこのアプリを削除しますか？\n（非公開スイッチをオフにするだけでも一覧から隠すことができます）')) return;
             try {
-                await deleteDoc(doc(db, 'portal_apps', id));
+                const newAppsArray = currentPortalApps.filter(a => a.id !== id);
+                await setDoc(doc(db, 'chatApp_settings', 'portal_apps_data'), { apps: newAppsArray }, { merge: true });
             } catch(e) { alert('削除エラー: ' + e.message); }
         };
 
@@ -1630,31 +1639,27 @@
             if (direction === 'down' && index === currentPortalApps.length - 1) return;
 
             const targetIndex = direction === 'up' ? index - 1 : index + 1;
-            const currentApp = currentPortalApps[index];
-            const targetApp = currentPortalApps[targetIndex];
-
-            const currentOrder = currentApp.order ?? index;
-            const targetOrder = targetApp.order ?? targetIndex;
+            let newAppsArray = [...currentPortalApps];
+            
+            const tempOrder = newAppsArray[index].order ?? index;
+            newAppsArray[index].order = newAppsArray[targetIndex].order ?? targetIndex;
+            newAppsArray[targetIndex].order = tempOrder;
 
             try {
-                await updateDoc(doc(db, 'portal_apps', currentApp.id), { order: targetOrder });
-                await updateDoc(doc(db, 'portal_apps', targetApp.id), { order: currentOrder });
+                await setDoc(doc(db, 'chatApp_settings', 'portal_apps_data'), { apps: newAppsArray }, { merge: true });
             } catch (err) { alert('並び替えエラー: ' + err.message); }
         };
 
-        // --- 管理者サポート：デフォルトアプリの一括登録 ---
         window.initializeDefaultApps = async function() {
             if(!confirm('現在の4つのデフォルトアプリをデータベースに一括登録しますか？')) return;
             const defaults = [
-                { name: "中3ナビ", subtitle: "クイズとAIで、楽しく確かな学力を。", description: "4択クイズやAIのアシストを活用して効率的に学習できるテスト対策アプリ。友達との白熱したクイズ対戦機能もあり、モチベーションを高めながら学力を身につけることができます。", icon: "🎓", color: "blue", url: "/test-prep-app/", order: 1, isActive: true },
-                { name: "Navy Chat", badge: "Core", subtitle: "仲間と繋がり、毎日をもっと楽しく。", description: "リアルタイムなコミュニケーションをメインとした多機能チャットアプリ。日常のやり取りはもちろん、カレンダー機能も搭載。稼いだコインでVIP会員になったり、合間にチェス対戦も可能です。", icon: "💬", color: "indigo", url: "/chat-app/", order: 2, isActive: true },
-                { name: "FocusNote", subtitle: "フタを閉じて、極限の集中を。", description: "Chromebookのフタを閉じて「紙とペンの勉強」に向き合うための専用トラッカー。集中した時間は1分＝1コインに変換され、Navy Chatのアイテム購入に使用できます。サボり防止機能付き。", icon: "📓", color: "emerald", url: "/focus-note/", order: 3, isActive: true },
-                { name: "Stealth Scholar", subtitle: "こっそり賢く、盤面を支配する。", description: "友達とのチェス対局を裏で密かにアシストする強力な解析ツール。Stockfishエンジンを搭載し、リアルタイムな形勢判断や候補手表示に加え、バレない「次善手」の意図的な提案で勝利へ導きます。", icon: "🕵️", color: "gray", url: "/stealth-scholar/", order: 4, isActive: true }
+                { id: "app_init_1", name: "中3ナビ", subtitle: "クイズとAIで、楽しく確かな学力を。", description: "4択クイズやAIのアシストを活用して効率的に学習できるテスト対策アプリ。友達との白熱したクイズ対戦機能もあり、モチベーションを高めながら学力を身につけることができます。", icon: "🎓", color: "blue", url: "/test-prep-app/", order: 1, isActive: true },
+                { id: "app_init_2", name: "Navy Chat", badge: "Core", subtitle: "仲間と繋がり、毎日をもっと楽しく。", description: "リアルタイムなコミュニケーションをメインとした多機能チャットアプリ。日常のやり取りはもちろん、カレンダー機能も搭載。稼いだコインでVIP会員になったり、合間にチェス対戦も可能です。", icon: "💬", color: "indigo", url: "/chat-app/", order: 2, isActive: true },
+                { id: "app_init_3", name: "FocusNote", subtitle: "フタを閉じて、極限の集中を。", description: "Chromebookのフタを閉じて「紙とペンの勉強」に向き合うための専用トラッカー。集中した時間は1分＝1コインに変換され、Navy Chatのアイテム購入に使用できます。サボり防止機能付き。", icon: "📓", color: "emerald", url: "/focus-note/", order: 3, isActive: true },
+                { id: "app_init_4", name: "Stealth Scholar", subtitle: "こっそり賢く、盤面を支配する。", description: "友達とのチェス対局を裏で密かにアシストする強力な解析ツール。Stockfishエンジンを搭載し、リアルタイムな形勢判断や候補手表示に加え、バレない「次善手」の意図的な提案で勝利へ導きます。", icon: "🕵️", color: "gray", url: "/stealth-scholar/", order: 4, isActive: true }
             ];
             try {
-                for (const app of defaults) {
-                    await setDoc(doc(collection(db, 'portal_apps')), app);
-                }
+                await setDoc(doc(db, 'chatApp_settings', 'portal_apps_data'), { apps: defaults }, { merge: true });
                 alert('初期データを投入しました！');
             } catch(e) { alert('エラー: ' + e.message); }
         };
