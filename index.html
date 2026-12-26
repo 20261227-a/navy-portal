@@ -668,14 +668,99 @@
         let portalAuthState = "guest";    // "guest" | "pending" | "rejected" | "approved"
         let lastDeniedStatus = null;      // ログアウト直後のロック表示用 ("pending" | "rejected" | null)
 
-        // 管理者ダッシュボード用のリアルタイムデータ
-        let unsubPending = null;
-        let unsubApproved = null;
-        let unsubRejected = null;
-        let activeApprovalSubTab = "pending";
-        let pendingUsers = [];
-        let approvedUsers = [];
-        let rejectedUsers = [];
+        // --- ユーティリティ ---
+        function formatTimestamp(ts) {
+            if (!ts || typeof ts.toDate !== 'function') return '日時記録中...';
+            const d = ts.toDate();
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function getAuthErrorMessage(err) {
+            switch (err?.code) {
+                case 'auth/invalid-email': return 'メールアドレスの形式が正しくありません。';
+                case 'auth/email-already-in-use': return 'このメールアドレスは既に登録されています。ログイン画面から承認状況を確認してください。';
+                case 'auth/weak-password': return 'パスワードは6文字以上で設定してください。';
+                case 'auth/invalid-credential':
+                case 'auth/wrong-password':
+                case 'auth/user-not-found': return 'メールアドレスまたはパスワードが違います。';
+                case 'auth/too-many-requests': return '試行回数が多すぎます。少し時間をおいてからお試しください。';
+                default: return `エラーが発生しました: ${err?.message || '不明なエラー'}`;
+            }
+        }
+
+        function resolveApprovalStatus(docSnap, email) {
+            if (email === ADMIN_EMAIL) return "approved";
+            if (!docSnap.exists()) return "approved"; // ドキュメント未作成の既存ユーザー
+            const status = docSnap.data().status;
+            if (!status) return "approved";           // status未設定の既存ユーザー
+            return status;
+        }
+
+        // --- モーダル開閉 ---
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+            if (id === 'admin-modal') {
+                stopAdminHistoryListeners();
+            }
+        }
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+            btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        ['login-modal', 'passphrase-modal', 'signup-modal', 'admin-modal', 'app-edit-modal'].forEach(id => {
+            const modal = document.getElementById(id);
+            modal?.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(id);
+            });
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['login-modal', 'passphrase-modal', 'signup-modal', 'admin-modal', 'app-edit-modal'].forEach(closeModal);
+            }
+        });
+
+        function showInlineError(elId, msg, isWarning = false) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.className = isWarning
+                ? 'text-xs font-bold p-3 rounded-xl border bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800'
+                : 'text-xs font-bold p-3 rounded-xl border bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800';
+            el.textContent = msg;
+        }
+        function hideInlineError(elId) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.textContent = '';
+        }
+
+        // --- ポータル上部のステータスバナー ---
+        function showStatusBanner(type, message, dismissible = false) {
+            const banner = document.getElementById('portal-status-banner');
+            const text = document.getElementById('portal-status-text');
+            const closeBtn = document.getElementById('portal-status-close');
+            if (!banner || !text || !closeBtn) return;
+
+            const styleMap = {
+                welcome: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-emerald-400 shadow-lg',
+                approved: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800',
+                pending: 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-700',
+                rejected: 'bg-red-50 text-red-800 border-red-300 dark:bg-red-900/30 dark:text-red-200 dark:border-red-700',
+                info: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-700'
+            };
+
+            banner.className = `rounded-2xl p-4 border shadow-sm flex items-center justify-between gap-3 text-sm font-bold transition-all ${styleMap[type] || styleMap.info}`;
+            text.textContent = message;
+            closeBtn.classList.toggle('hidden', !dismissible);
+        }
+        function hideStatusBanner() {
+            document.getElementById('portal-status-banner')?.classList.add('hidden');
+        }
+        document.getElementById('portal-status-close')?.addEventListener('click', hideStatusBanner);
 
         // --- アプリランチャーのロック制御（動的生成対応版） ---
         window.updateAppCardsUI = function() {
