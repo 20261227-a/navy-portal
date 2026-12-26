@@ -422,18 +422,56 @@
                     </div>
                 </div>
 
-                <!-- ② メンテナンス設定（Phase 2準備中） -->
-                <div id="admin-tab-maintenance" class="hidden py-12 text-center space-y-2">
-                    <p class="text-3xl">🚧</p>
-                    <p class="font-bold text-gray-800 dark:text-gray-200">メンテナンス設定</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Phase 2 で実装予定です。</p>
+                <!-- ② メンテナンス設定 -->
+                <div id="admin-tab-maintenance" class="hidden space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-inner">
+                        <div class="flex justify-between items-center mb-4 border-b border-gray-200 dark:border-gray-700 pb-4">
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-white text-base">手動強制メンテナンス</h4>
+                                <p class="text-[11px] font-bold text-gray-500 mt-1">オンにすると、期間設定に関わらず即座に全アプリを停止します。</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                                <input type="checkbox" id="maint-toggle" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-red-500"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">スケジュール設定（自動）</h4>
+                                <p class="text-[11px] font-bold text-gray-500 mb-3">指定した期間になると自動的にメンテナンスモードになります。（空欄可）</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">開始日時</label>
+                                        <input type="datetime-local" id="maint-start" class="w-full p-2.5 text-sm font-bold rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">終了日時</label>
+                                        <input type="datetime-local" id="maint-end" class="w-full p-2.5 text-sm font-bold rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-2 mt-4">表示するメッセージ</label>
+                                <textarea id="maint-message" rows="3" class="w-full p-3 text-sm font-bold rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="例: サーバーメンテナンスのため、現在ご利用いただけません。15:00頃に復旧予定です。"></textarea>
+                            </div>
+                            <button id="save-maint-btn" onclick="saveMaintenanceSettings()" type="button" class="w-full py-3 bg-gray-800 hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600 text-white font-bold rounded-xl shadow transition text-sm mt-2">
+                                設定を保存・反映する
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- ③ ユーザー編集（Phase 2準備中） -->
-                <div id="admin-tab-users" class="hidden py-12 text-center space-y-2">
-                    <p class="text-3xl">👥</p>
-                    <p class="font-bold text-gray-800 dark:text-gray-200">ユーザー編集</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Phase 2 で実装予定です。</p>
+                <!-- ③ ユーザー編集 -->
+                <div id="admin-tab-users" class="hidden space-y-4">
+                    <div class="flex justify-between items-center mb-2 px-1 border-b border-gray-200 dark:border-gray-700 pb-2">
+                        <h4 class="font-bold text-gray-800 dark:text-gray-200">ユーザー管理（承認・凍結・追放）</h4>
+                        <span class="text-xs text-gray-500 font-bold">計: <span id="admin-users-count">0</span>名</span>
+                    </div>
+                    <div id="admin-users-list" class="space-y-2 max-h-[50vh] overflow-y-auto pr-2">
+                        <p class="text-xs text-gray-500 text-center py-8">読み込み中...</p>
+                    </div>
                 </div>
 
                 <!-- ④ ページ編集（Phase 3準備中） -->
@@ -474,16 +512,7 @@
             signOut
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc,
-            updateDoc,
-            collection,
-            query,
-            where,
-            onSnapshot,
-            serverTimestamp
+            getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -498,6 +527,69 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // --- 共通：自己防衛＆アカウントロック制御 ---
+        window.showGlobalLock = function(type, customMsg = '') {
+            const screen = document.getElementById('global-lock-screen');
+            const icon = document.getElementById('lock-icon');
+            const title = document.getElementById('lock-title');
+            const desc = document.getElementById('lock-desc');
+            const btn = document.getElementById('lock-logout-btn');
+            
+            screen.classList.remove('hidden');
+            btn.classList.remove('hidden'); // 基本は表示する
+            
+            if (type === 'quota') {
+                icon.textContent = '🛠️';
+                title.textContent = '自動メンテナンス中';
+                desc.innerHTML = '現在、サーバーの通信上限（無料枠）に達したため、<br>自動で自己防衛モード（メンテナンス）に移行しました。<br>翌日に上限がリセットされるまでお待ちください。';
+                btn.classList.add('hidden'); // 通信エラー時はログアウト処理も失敗するため隠す
+            } else if (type === 'frozen') {
+                icon.textContent = '❄️';
+                title.textContent = 'アカウント凍結';
+                desc.innerHTML = 'あなたのアカウントは一時的に凍結されています。<br>管理者に連絡してください。';
+            } else if (type === 'banned') {
+                icon.textContent = '🚫';
+                title.textContent = 'アカウント永久追放';
+                desc.innerHTML = '規約違反等により、このアカウントは永久追放されました。<br>このアプリを利用することはできません。';
+            } else if (type === 'maintenance') {
+                icon.textContent = '🚧';
+                title.textContent = 'メンテナンス中';
+                // 管理者が入力した改行を <br> に変換して表示
+                desc.innerHTML = customMsg ? customMsg.replace(/\n/g, '<br>') : '現在メンテナンス中です。<br>しばらくお待ちください。';
+            }
+        };
+
+        // ===== 【追加】リアルタイム・メンテナンス監視 =====
+        let unsubMaintenanceMode = null;
+        window.startMaintenanceListener = function(email) {
+            if (unsubMaintenanceMode) return;
+            
+            // 管理者はメンテナンス中も開発・確認のために弾かれないようにする
+            const MAIN_ADMINS = ['tkszk.junjun.0753@gmail.com', 'mazza.deluxe77@gmail.com'];
+            if (MAIN_ADMINS.includes(email)) return;
+
+            unsubMaintenanceMode = onSnapshot(doc(db, 'chatApp_settings', 'maintenance'), (snap) => {
+                if (snap.exists() && snap.data().isActive) {
+                    window.showGlobalLock('maintenance', snap.data().message);
+                } else {
+                    // メンテナンスが解除された場合、既にロック画面が出ていれば自動リロードして復帰
+                    const screen = document.getElementById('global-lock-screen');
+                    if (screen && !screen.classList.contains('hidden') && document.getElementById('lock-icon').textContent === '🚧') {
+                        location.reload();
+                    }
+                }
+            }, (err) => {
+                // ここで通信エラーが起きた場合は自動防衛モード発動
+                if (err.code === 'resource-exhausted' || err.message?.includes('quota')) {
+                    window.showGlobalLock('quota');
+                }
+            });
+        };
+
+        document.getElementById('lock-logout-btn')?.addEventListener('click', () => {
+            signOut(auth).then(() => location.reload());
+        });
 
         const ADMIN_EMAIL = "mazza.deluxe77@gmail.com";
         const SIGNUP_PASSPHRASE = "オスカー[E]";
@@ -866,6 +958,7 @@
 
                 closeModal('login-modal');
                 updateAppCardsUI();
+                window.startMaintenanceListener(user.email);
 
                 // 初回承認直後のウェルカム通知判定
                 const welcomeKey = `navy_portal_welcome_shown_${user.email}`;
@@ -881,6 +974,10 @@
                     showStatusBanner('approved', '🎉 承認済みです！すべてのアプリを利用できます。', true);
                 }
             } catch (err) {
+                if (err.code === 'resource-exhausted' || err.message?.includes('quota')) {
+                    window.showGlobalLock('quota');
+                    return;
+                }
                 showStatusBanner('rejected', `認証情報の確認に失敗しました: ${err.message}`);
                 await signOut(auth).catch(() => {});
             }
@@ -909,7 +1006,24 @@
                     }
                 }
             });
+
+            // Usersタブが開かれたら全ユーザーを取得
+            if (tabName === 'users' && !unsubAllUsers) {
+                unsubAllUsers = onSnapshot(collection(db, 'chatApp_users'), (snap) => {
+                    allUsers = sortUsersByTimeDesc(snap.docs.map(d => d.data()), 'createdAt');
+                    document.getElementById('admin-users-count').textContent = allUsers.length;
+                    if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                        renderAdminUsersList();
+                    }
+                });
+            }
+
+            // メンテナンス設定タブが開かれたら現在の設定を読み込む
+            if (tabName === 'maintenance') {
+                loadMaintenanceSettings();
+            }
         }
+        
         ['approvals', 'maintenance', 'users', 'pages'].forEach(t => {
             document.getElementById(`admin-tab-btn-${t}`)?.addEventListener('click', () => switchAdminMainTab(t));
         });
@@ -971,6 +1085,109 @@
             });
         }
 
+        // ===== 【追加】全ユーザー監視とステータス変更機能 =====
+        let unsubAllUsers = null;
+        let allUsers = [];
+
+        window.manageUserAction = async function(email, action) {
+            const actionNames = { frozen: '凍結', banned: '永久追放', delete: 'データ削除', approved: '復旧(承認)' };
+            if (!confirm(`本当に ${email} を「${actionNames[action]}」しますか？\n※削除した場合は再登録可能になります。`)) return;
+
+            try {
+                if (action === 'delete') {
+                    await deleteDoc(doc(db, 'chatApp_users', email));
+                } else {
+                    await updateDoc(doc(db, 'chatApp_users', email), { status: action });
+                }
+                alert(`${actionNames[action]} 処理が完了しました。`);
+            } catch (err) {
+                alert(`エラーが発生しました: ${err.message}`);
+            }
+        };
+
+        // ===== メンテナンス設定の保存と読み込み（期間対応版） =====
+        async function loadMaintenanceSettings() {
+            try {
+                const docSnap = await getDoc(doc(db, 'chatApp_settings', 'maintenance'));
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    document.getElementById('maint-toggle').checked = !!data.isActive;
+                    document.getElementById('maint-start').value = data.autoStart || '';
+                    document.getElementById('maint-end').value = data.autoEnd || '';
+                    document.getElementById('maint-message').value = data.message || '';
+                } else {
+                    document.getElementById('maint-toggle').checked = false;
+                    document.getElementById('maint-start').value = '';
+                    document.getElementById('maint-end').value = '';
+                    document.getElementById('maint-message').value = '';
+                }
+            } catch (err) {
+                console.error("メンテナンス設定読み込みエラー", err);
+            }
+        }
+
+        window.saveMaintenanceSettings = async function() {
+            const btn = document.getElementById('save-maint-btn');
+            btn.disabled = true;
+            btn.textContent = '保存中...';
+            try {
+                const isActive = document.getElementById('maint-toggle').checked;
+                const autoStart = document.getElementById('maint-start').value;
+                const autoEnd = document.getElementById('maint-end').value;
+                const message = document.getElementById('maint-message').value.trim();
+                await setDoc(doc(db, 'chatApp_settings', 'maintenance'), {
+                    isActive: isActive,
+                    autoStart: autoStart,
+                    autoEnd: autoEnd,
+                    message: message,
+                    updatedAt: serverTimestamp(),
+                    updatedBy: auth.currentUser?.email || 'admin'
+                });
+                alert('メンテナンス設定を保存しました。\n（設定された期間やスイッチ状態に応じて全アプリに自動で反映されます）');
+            } catch(err) {
+                alert('エラー: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '設定を保存・反映する';
+            }
+        };
+        
+        function renderAdminUsersList() {
+            const container = document.getElementById('admin-users-list');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            if (allUsers.length === 0) {
+                container.innerHTML = '<p class="text-xs text-gray-500 text-center py-8">ユーザーがいません。</p>';
+                return;
+            }
+
+            allUsers.forEach(u => {
+                const row = document.createElement('div');
+                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700';
+
+                let stLabel = '承認待ち'; let stColor = 'text-amber-600';
+                if (u.status === 'approved') { stLabel = '承認済'; stColor = 'text-emerald-600'; }
+                if (u.status === 'rejected') { stLabel = '却下済'; stColor = 'text-red-600'; }
+                if (u.status === 'frozen') { stLabel = '凍結中'; stColor = 'text-blue-600'; }
+                if (u.status === 'banned') { stLabel = '永久追放'; stColor = 'text-purple-600'; }
+                
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <p class="font-bold text-sm text-gray-900 dark:text-white truncate">${u.email}</p>
+                        <p class="text-[11px] font-bold mt-0.5 ${stColor}">[${stLabel}]</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button onclick="manageUserAction('${u.email}', 'approved')" class="px-2 py-1.5 bg-emerald-100 text-emerald-700 hover:bg-emerald-200 rounded text-[10px] font-bold transition">復旧</button>
+                        <button onclick="manageUserAction('${u.email}', 'frozen')" class="px-2 py-1.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded text-[10px] font-bold transition">凍結</button>
+                        <button onclick="manageUserAction('${u.email}', 'banned')" class="px-2 py-1.5 bg-purple-100 text-purple-700 hover:bg-purple-200 rounded text-[10px] font-bold transition">追放</button>
+                        <button onclick="manageUserAction('${u.email}', 'delete')" class="px-2 py-1.5 bg-red-100 text-red-700 hover:bg-red-200 rounded text-[10px] font-bold transition">削除</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+        
         // 承認済み・却下済みはモーダルを開いたときだけ取得
         function startAdminHistoryListeners() {
             if (!unsubApproved) {
@@ -995,7 +1212,9 @@
             if (unsubApproved) { unsubApproved(); unsubApproved = null; }
             if (unsubRejected) { unsubRejected(); unsubRejected = null; }
         }
+        
         function stopAllAdminListeners() {
+            if (unsubAllUsers) { unsubAllUsers(); unsubAllUsers = null; }
             if (unsubPending) { unsubPending(); unsubPending = null; }
             stopAdminHistoryListeners();
             pendingUsers = [];
@@ -1104,5 +1323,18 @@
             });
         }
     </script>
+
+    <!-- 共通：サーバー上限エラー＆アカウント停止 画面 -->
+    <div id="global-lock-screen" class="hidden fixed inset-0 z-[9999] bg-slate-900 flex flex-col items-center justify-center p-6 text-center">
+        <div id="lock-icon" class="text-6xl mb-6">🛠️</div>
+        <h1 id="lock-title" class="text-2xl font-extrabold text-white mb-4">サーバーメンテナンス中</h1>
+        <p id="lock-desc" class="text-slate-300 text-sm max-w-md leading-relaxed font-bold mb-8">
+            現在、アクセス集中によりサーバーの上限に達しているため、アプリを一時的に停止しています。<br>
+            回復までしばらくお待ちください。
+        </p>
+        <button id="lock-logout-btn" class="hidden px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition shadow-lg">
+            ログアウトして戻る
+        </button>
+    </div>
 </body>
 </html>
